@@ -1,0 +1,5 @@
+# Grid emission factor in tCO2e per MWh, keyed by calendar year.
+# 0.716 is used for both years for now. Confirm the value for each reporting year.
+electricity_grid_tco2e_per_mwh:
+  2025: 0.716
+  2026: 0.716

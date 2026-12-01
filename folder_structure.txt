@@ -1,0 +1,23 @@
+﻿📁 .venv
+📁 compliance
+📁 config
+📁 dashboard
+📁 simulator
+📁 storage
+📁 system
+📄 folder_structure.txt
+📄 README.md
+📄 requirements.txt
+  📄 evaluator.py
+  📄 limits.yaml
+  📄 settings.yaml
+  📄 app.py
+  📁 __pycache__
+  📄 generate_history.py
+  📄 opcua_server.py
+  📄 signal_model.py
+  📄 database.py
+  📁 collector
+  📄 main.py
+    📄 aggregator.py
+    📄 opcua_collector.py

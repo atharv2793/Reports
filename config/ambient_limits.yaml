@@ -1,0 +1,12 @@
+# NAAQS 2009 limits. Units: ug/m3, except CO in mg/m3.
+# Category A = ecologically sensitive areas. Category B = industrial, residential, rural and other areas.
+category: B
+
+pollutants:
+  "PM2.5": {unit: "µg/m³", basis: "24h", limit: {A: 60, B: 60}}
+  "PM10":  {unit: "µg/m³", basis: "24h", limit: {A: 100, B: 100}}
+  "SO2":   {unit: "µg/m³", basis: "24h", limit: {A: 80, B: 80}}
+  "NO2":   {unit: "µg/m³", basis: "24h", limit: {A: 80, B: 80}}
+  "O3":    {unit: "µg/m³", basis: "8h",  limit: {A: 100, B: 100}}
+  "CO":    {unit: "mg/m³", basis: "8h",  limit: {A: 2, B: 2}}
+  "NH3":   {unit: "µg/m³", basis: "24h", limit: {A: 400, B: 400}}

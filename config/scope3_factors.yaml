@@ -1,0 +1,374 @@
+
+categories:
+
+  1:
+    name: "1. Purchased goods and services"
+    calculation_method: "activity_based"
+    activities:
+      steel_virgin:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      primary_aluminium:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      cement:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      virgin_pe_plastic:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      copper:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      rubber:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      glass:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      electronic_components:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+
+
+  2:
+    name: "2. Capital goods"
+    calculation_method: "activity_based"
+    activities:
+      machinery:
+        unit: "INR"
+        factor: null
+        factor_unit: "tCO2e/INR"
+      industrial_equipment:
+        unit: "INR"
+        factor: null
+        factor_unit: "tCO2e/INR"
+      buildings:
+        unit: "m2"
+        factor: null
+        factor_unit: "tCO2e/m2"
+      construction_materials:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+
+  3:
+    name: "3. Fuel- and energy-related activities"
+    calculation_method: "activity_based"
+    activities:
+      diesel_well_to_tank:
+        unit: "L"
+        factor: 0.0008058
+        factor_unit: "tCO2e/L"
+      petrol_well_to_tank:
+        unit: "L"
+        factor: 0.0007137
+        factor_unit: "tCO2e/L"
+      natural_gas_well_to_tank:
+        unit: "kWh"
+        factor: null
+        factor_unit: "tCO2e/kWh"
+      purchased_electricity_upstream:
+        unit: "MWh"
+        factor: null
+        factor_unit: "tCO2e/MWh"
+      electricity_transmission_distribution:
+        unit: "MWh"
+        factor: 0.129
+        factor_unit: "tCO2e/MWh"
+      purchased_steam_upstream:
+        unit: "MWh"
+        factor: null
+        factor_unit: "tCO2e/MWh"
+      purchased_heat_upstream:
+        unit: "MWh"
+        factor: null
+        factor_unit: "tCO2e/MWh"
+      purchased_cooling_upstream:
+        unit: "MWh"
+        factor: null
+        factor_unit: "tCO2e/MWh"
+
+  4:
+    name: "4. Upstream transportation and distribution"
+    calculation_method: "activity_based"
+    activities:
+      road_freight:
+        unit: "tkm"
+        factor: null
+        factor_unit: "tCO2e/tkm"
+      rail_freight:
+        unit: "tkm"
+        factor: 0.0000106
+        factor_unit: "tCO2e/tkm"
+      heavy_truck_12_20_mt:
+        unit: "tkm"
+        factor: 0.0000902
+        factor_unit: "tCO2e/tkm"
+      heavy_truck_20_30_mt:
+        unit: "tkm"
+        factor: 0.0000823
+        factor_unit: "tCO2e/tkm"
+      heavy_truck_30_50_mt:
+        unit: "tkm"
+        factor: 0.0000663
+        factor_unit: "tCO2e/tkm"
+      sea_freight:
+        unit: "tkm"
+        factor: null
+        factor_unit: "tCO2e/tkm"
+      air_freight:
+        unit: "tkm"
+        factor: null
+        factor_unit: "tCO2e/tkm"
+
+  5:
+    name: "5. Waste generated in operations"
+    calculation_method: "waste_treatment_based"
+    activities:
+      hazardous_landfill:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      non_hazardous_landfill:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      plastic_recycling:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      metal_recycling:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      paper_recycling:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      incineration:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      wastewater_treatment:
+        unit: "m3"
+        factor: null
+        factor_unit: "tCO2e/m3"
+
+  6:
+    name: "6. Business travel"
+    calculation_method: "distance_based"
+    activities:
+      domestic_flight:
+        unit: "pkm"
+        factor: null
+        factor_unit: "tCO2e/pkm"
+      international_flight:
+        unit: "pkm"
+        factor: null
+        factor_unit: "tCO2e/pkm"
+      rail:
+        unit: "pkm"
+        factor: 0.000008
+        factor_unit: "tCO2e/pkm"
+      petrol_car:
+        unit: "vehicle_km"
+        factor: null
+        factor_unit: "tCO2e/vehicle_km"
+      bus:
+        unit: "pkm"
+        factor: 0.000015
+        factor_unit: "tCO2e/pkm"
+      hotel:
+        unit: "night"
+        factor: null
+        factor_unit: "tCO2e/night"
+
+  7:
+    name: "7. Employee commuting"
+    calculation_method: "distance_based"
+    activities:
+      petrol_car:
+        unit: "vehicle_km"
+        factor: null
+        factor_unit: "tCO2e/vehicle_km"
+      diesel_car:
+        unit: "vehicle_km"
+        factor: null
+        factor_unit: "tCO2e/vehicle_km"
+      two_wheeler:
+        unit: "vehicle_km"
+        factor: null
+        factor_unit: "tCO2e/vehicle_km"
+      bus:
+        unit: "pkm"
+        factor: 0.000015
+        factor_unit: "tCO2e/pkm"
+      metro:
+        unit: "pkm"
+        factor: 0.000029
+        factor_unit: "tCO2e/pkm"
+      rail:
+        unit: "pkm"
+        factor: 0.000008
+        factor_unit: "tCO2e/pkm"
+      auto_rickshaw:
+        unit: "vehicle_km"
+        factor: 0.000087
+        factor_unit: "tCO2e/vehicle_km"
+
+  8:
+    name: "8. Upstream leased assets"
+    calculation_method: "activity_based"
+    activities:
+      electricity:
+        unit: "MWh"
+        factor: null
+        factor_unit: "tCO2e/MWh"
+      natural_gas:
+        unit: "kWh"
+        factor: null
+        factor_unit: "tCO2e/kWh"
+      diesel:
+        unit: "L"
+        factor: null
+        factor_unit: "tCO2e/L"
+
+  9:
+    name: "9. Downstream transportation and distribution"
+    calculation_method: "activity_based"
+    activities:
+      road_freight:
+        unit: "tkm"
+        factor: null
+        factor_unit: "tCO2e/tkm"
+      rail_freight:
+        unit: "tkm"
+        factor: 0.0000106
+        factor_unit: "tCO2e/tkm"
+      heavy_truck_12_20_mt:
+        unit: "tkm"
+        factor: 0.0000902
+        factor_unit: "tCO2e/tkm"
+      heavy_truck_20_30_mt:
+        unit: "tkm"
+        factor: 0.0000823
+        factor_unit: "tCO2e/tkm"
+      heavy_truck_30_50_mt:
+        unit: "tkm"
+        factor: 0.0000663
+        factor_unit: "tCO2e/tkm"
+      sea_freight:
+        unit: "tkm"
+        factor: null
+        factor_unit: "tCO2e/tkm"
+      air_freight:
+        unit: "tkm"
+        factor: null
+        factor_unit: "tCO2e/tkm"
+
+  10:
+    name: "10. Processing of sold products"
+    calculation_method: "downstream_processing_based"
+    activities:
+      electricity_processing:
+        unit: "MWh"
+        factor: null
+        factor_unit: "tCO2e/MWh"
+      fuel_processing:
+        unit: "L"
+        factor: null
+        factor_unit: "tCO2e/L"
+      material_processing:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+
+  11:
+    name: "11. Use of sold products"
+    calculation_method: "lifetime_product_use"
+    activities:
+      electric_vehicle:
+        unit: "MWh"
+        factor: 0.675
+        factor_unit: "tCO2/MWh"
+      petrol_vehicle:
+        unit: "L"
+        factor: 0.002232
+        factor_unit: "tCO2e/L"
+      diesel_vehicle:
+        unit: "L"
+        factor: 0.002675
+        factor_unit: "tCO2e/L"
+      electronic_product_electricity:
+        unit: "MWh"
+        factor: 0.675
+        factor_unit: "tCO2/MWh"
+
+  12:
+    name: "12. End-of-life treatment of sold products"
+    calculation_method: "end_of_life_treatment"
+    activities:
+      steel_recycling:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      aluminium_recycling:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      plastic_recycling:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      landfill:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+      incineration:
+        unit: "t"
+        factor: null
+        factor_unit: "tCO2e/t"
+
+  13:
+    name: "13. Downstream leased assets"
+    calculation_method: "activity_based"
+    activities:
+      electricity:
+        unit: "MWh"
+        factor: null
+        factor_unit: "tCO2e/MWh"
+      fuel:
+        unit: "L"
+        factor: null
+        factor_unit: "tCO2e/L"
+
+  14:
+    name: "14. Franchises"
+    calculation_method: "direct_emissions_data"
+    activities:
+      franchise_reported_emissions:
+        unit: "tCO2e"
+        factor: null
+        factor_unit: null
+
+  15:
+    name: "15. Investments"
+    calculation_method: "investment_attribution"
+    activities:
+      equity_investments:
+        unit: "tCO2e"
+        factor: null
+        factor_unit: null
+      debt_investments:
+        unit: "tCO2e"
+        factor: null
+        factor_unit: null

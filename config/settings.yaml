@@ -1,0 +1,19 @@
+opcua:
+  server_endpoint: "opc.tcp://0.0.0.0:4840/foundry/cems/"   # simulator binds here
+  client_endpoint: "opc.tcp://localhost:4840/foundry/cems/" # collector connects here
+  namespace_uri: "http://foundry.cems"
+  poll_interval_s: 1
+
+database:
+  path: "data/cems.db"
+
+window_minutes: 15
+
+stack:
+  flue_gas_flow_nm3_per_hr: 50000
+
+ambient_opcua:
+  server_endpoint: "opc.tcp://0.0.0.0:4841/foundry/ambient/"
+  client_endpoint: "opc.tcp://localhost:4841/foundry/ambient/"
+  namespace_uri: "http://foundry.ambient"
+  poll_interval_s: 1

@@ -1,0 +1,34 @@
+# Change this to match the furnace type you are monitoring.
+selected_furnace: induction_furnace
+
+# Values in mg/Nm3. null = no limit for this pollutant in this furnace type.
+furnaces:
+  induction_furnace:      # SO2 and NOx apply when fuel-fired
+    PM: 150
+    SO2: 300
+    NOx: 400
+
+  electric_arc_furnace:   # SO2 and NOx apply when fuel-fired
+    PM: 150
+    SO2: 300
+    NOx: 400
+
+  cupola_below_3_mt_hr:
+    PM: 450
+    SO2: 300
+    NOx: null
+
+  cupola_3_mt_hr_and_above:
+    PM: 150
+    SO2: 300
+    NOx: null
+
+  re_heating_sensitive_area:
+    PM: 150
+    SO2: 300
+    NOx: 1000
+
+  re_heating_other_area:
+    PM: 450
+    SO2: 300
+    NOx: 1000

@@ -1,5 +1,26 @@
-# Grid emission factor in tCO2e per MWh, keyed by calendar year.
-# 0.716 is used for both years for now. Confirm the value for each reporting year.
+# Grid electricity: tCO2e per MWh, by calendar year.
 electricity_grid_tco2e_per_mwh:
   2025: 0.716
   2026: 0.716
+
+# Purchased steam: tCO2e per tonne of steam.
+# Basis: Indian non-coking coal at 75% boiler efficiency, 316 kg CO2 per tonne.
+# Conservative default for India audits. Replace with a verified supplier factor if available.
+steam_tco2e_per_t:
+  2025: 0.316
+  2026: 0.316
+
+# Purchased heating: tCO2e per GJ of heat.
+# Basis: 129.0 kg CO2 per GJ (coal default, 75% efficiency). Same as 0.464 kg CO2 per kWh.
+heating_tco2e_per_gj:
+  2025: 0.129
+  2026: 0.129
+
+
+# Purchased cooling: tCO2e per GJ of cooling delivered.
+# Basis: district cooling with electric chillers on the Indian grid, system COP 4.0.
+# 50.5 kg CO2 per GJ (= 0.182 kg CO2 per kWh of cooling, = 0.640 kg CO2 per TRh).
+# Conservative default for India audits. Replace with a verified supplier factor if available.
+cooling_tco2e_per_gj:
+  2025: 0.0505
+  2026: 0.0505

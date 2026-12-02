@@ -4,7 +4,8 @@ import pandas as pd
 
 from system.ghg.storage import DEFAULT_FACILITY
 
-UNITS = ["t", "kg", "kWh", "MWh", "L", "m3", "m2", "km", "vehicle_km", "tkm", "pkm", "night", "INR", "tCO2e"]
+
+UNITS = ["t", "kg", "kWh", "MWh", "L", "m3", "m2", "km", "vehicle_km", "tkm", "pkm", "night", "INR", "tCO2e", "GJ", "TRh"]
 UNIT_MAP = {u.lower(): u for u in UNITS}
 SOURCES = ["ERP", "Bill", "Manual"]
 REQUIRED = ["period", "scope", "category", "quantity", "unit", "source"]

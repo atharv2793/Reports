@@ -28,7 +28,7 @@ LABELS = {
 }
 
 st.set_page_config(page_title="Foundry CEMS", layout="wide")
-
+st.sidebar.subheader("Emission Reports")
 # View switch: only the selected view's controls and content are shown
 view = st.sidebar.radio(
     "View",
@@ -464,3 +464,4 @@ else:
             "Change (%)": change.round(1).values,
         })
         st.dataframe(table, use_container_width=True, hide_index=True)
+

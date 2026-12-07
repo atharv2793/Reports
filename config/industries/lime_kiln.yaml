@@ -1,0 +1,7 @@
+industry: "Calcination plant: lime kiln / dolomite kiln"
+processes:
+  lime_kiln:
+    label: "Lime or dolomite kiln"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "PM 500 and 150 appear in OCR, but the capacity split is not clear. Check the image."
+    verified: "pending"

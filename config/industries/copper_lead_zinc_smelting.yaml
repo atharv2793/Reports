@@ -1,0 +1,6 @@
+industry: "Copper, lead or zinc smelting"
+processes:
+  concentrator_units:
+    label: "Concentrator units"
+    limits: {PM: 100, SO2: null, NOx: null}
+    verified: "ocr_check"

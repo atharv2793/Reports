@@ -1,0 +1,7 @@
+industry: "Iron and steel: coke oven (by-product)"
+processes:
+  coke_oven_stack:
+    label: "Coke oven stack"
+    limits: {PM: 50, SO2: 800, NOx: 500}
+    notes: "Stamp charging PM 25. Benzo(a)pyrene fugitive limits are separate."
+    verified: "ocr_check"

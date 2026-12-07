@@ -1,0 +1,33 @@
+industry: "Foundry"
+standard_source: "EP Rules 1986, Schedule I serial 32 (pp. 40-41); Rule 76 (p. 76); MoEFCC notification 22 March 2018 (SO2/NOx)"
+status: "schedule_i"
+processes:
+  induction_furnace:
+    label: "Induction furnace"
+    limits: {PM: 150, SO2: 300, NOx: 400}
+    notes: "SO2/NOx 300/400 from the 2018 notification apply to fuel-based furnaces. Set fuel_fired: true/false."
+    verified: "visual"
+  electric_arc_furnace:
+    label: "Electric arc furnace"
+    limits: {PM: 150, SO2: 300, NOx: 400}
+    notes: "Same as induction. Fume collection before stack is required."
+    verified: "visual"
+  cupola_below_3_mt_hr:
+    label: "Cupola, melting rate below 3 MT/hr"
+    limits: {PM: 450, SO2: 300, NOx: null}
+    notes: "SO2 300 mg/Nm3 at 12% CO2 correction. Stack at least 6 x cupola diameter beyond charging door."
+    verified: "visual"
+  cupola_3_mt_hr_and_above:
+    label: "Cupola, melting rate 3 MT/hr and above"
+    limits: {PM: 150, SO2: 300, NOx: null}
+    notes: "Same SO2 rule as above."
+    verified: "visual"
+  re_heating_sensitive_area:
+    label: "Re-heating furnace, sensitive area"
+    limits: {PM: 150, SO2: 300, NOx: 1000}
+    verified: "visual"
+  re_heating_other_area:
+    label: "Re-heating furnace, other area"
+    limits: {PM: 450, SO2: 300, NOx: 1000}
+    notes: "Page 38 shows 250 for this cell; page 40 and reference image show 450. Confirm before use."
+    verified: "visual"

@@ -1,4 +1,385 @@
 
+# categories:
+
+#   1:
+#     name: "1. Purchased goods and services"
+#     calculation_method: "activity_based"
+#     activities:
+#       steel_virgin:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       primary_aluminium:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       cement:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       virgin_pe_plastic:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       copper:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       rubber:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       glass:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       electronic_components:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+
+
+#   2:
+#     name: "2. Capital goods"
+#     calculation_method: "activity_based"
+#     activities:
+#       machinery:
+#         unit: "INR"
+#         factor: null
+#         factor_unit: "tCO2e/INR"
+#       industrial_equipment:
+#         unit: "INR"
+#         factor: null
+#         factor_unit: "tCO2e/INR"
+#       buildings:
+#         unit: "m2"
+#         factor: null
+#         factor_unit: "tCO2e/m2"
+#       construction_materials:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+
+#   3:
+#     name: "3. Fuel- and energy-related activities"
+#     calculation_method: "activity_based"
+#     activities:
+#       diesel_well_to_tank:
+#         unit: "L"
+#         factor: 0.0008058
+#         factor_unit: "tCO2e/L"
+#       petrol_well_to_tank:
+#         unit: "L"
+#         factor: 0.0007137
+#         factor_unit: "tCO2e/L"
+#       natural_gas_well_to_tank:
+#         unit: "kWh"
+#         factor: null
+#         factor_unit: "tCO2e/kWh"
+#       purchased_electricity_upstream:
+#         unit: "MWh"
+#         factor: null
+#         factor_unit: "tCO2e/MWh"
+#       electricity_transmission_distribution:
+#         unit: "MWh"
+#         factor: 0.129
+#         factor_unit: "tCO2e/MWh"
+#       purchased_steam_upstream:
+#         unit: "MWh"
+#         factor: null
+#         factor_unit: "tCO2e/MWh"
+#       purchased_heat_upstream:
+#         unit: "MWh"
+#         factor: null
+#         factor_unit: "tCO2e/MWh"
+#       purchased_cooling_upstream:
+#         unit: "MWh"
+#         factor: null
+#         factor_unit: "tCO2e/MWh"
+
+#   4:
+#     name: "4. Upstream transportation and distribution"
+#     calculation_method: "activity_based"
+#     activities:
+#       road_freight:
+#         unit: "tkm"
+#         factor: null
+#         factor_unit: "tCO2e/tkm"
+#       rail_freight:
+#         unit: "tkm"
+#         factor: 0.0000106
+#         factor_unit: "tCO2e/tkm"
+#       heavy_truck_12_20_mt:
+#         unit: "tkm"
+#         factor: 0.0000902
+#         factor_unit: "tCO2e/tkm"
+#       heavy_truck_20_30_mt:
+#         unit: "tkm"
+#         factor: 0.0000823
+#         factor_unit: "tCO2e/tkm"
+#       heavy_truck_30_50_mt:
+#         unit: "tkm"
+#         factor: 0.0000663
+#         factor_unit: "tCO2e/tkm"
+#       sea_freight:
+#         unit: "tkm"
+#         factor: null
+#         factor_unit: "tCO2e/tkm"
+#       air_freight:
+#         unit: "tkm"
+#         factor: null
+#         factor_unit: "tCO2e/tkm"
+
+#   5:
+#     name: "5. Waste generated in operations"
+#     calculation_method: "waste_treatment_based"
+#     activities:
+#       hazardous_landfill:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       non_hazardous_landfill:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       plastic_recycling:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       metal_recycling:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       paper_recycling:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       incineration:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       wastewater_treatment:
+#         unit: "m3"
+#         factor: null
+#         factor_unit: "tCO2e/m3"
+
+#   6:
+#     name: "6. Business travel"
+#     calculation_method: "distance_based"
+#     activities:
+#       domestic_flight:
+#         unit: "pkm"
+#         factor: null
+#         factor_unit: "tCO2e/pkm"
+#       international_flight:
+#         unit: "pkm"
+#         factor: null
+#         factor_unit: "tCO2e/pkm"
+#       rail:
+#         unit: "pkm"
+#         factor: 0.000008
+#         factor_unit: "tCO2e/pkm"
+#       petrol_car:
+#         unit: "vehicle_km"
+#         factor: null
+#         factor_unit: "tCO2e/vehicle_km"
+#       bus:
+#         unit: "pkm"
+#         factor: 0.000015
+#         factor_unit: "tCO2e/pkm"
+#       hotel:
+#         unit: "night"
+#         factor: null
+#         factor_unit: "tCO2e/night"
+
+#   7:
+#     name: "7. Employee commuting"
+#     calculation_method: "distance_based"
+#     activities:
+#       petrol_car:
+#         unit: "vehicle_km"
+#         factor: null
+#         factor_unit: "tCO2e/vehicle_km"
+#       diesel_car:
+#         unit: "vehicle_km"
+#         factor: null
+#         factor_unit: "tCO2e/vehicle_km"
+#       two_wheeler:
+#         unit: "vehicle_km"
+#         factor: null
+#         factor_unit: "tCO2e/vehicle_km"
+#       bus:
+#         unit: "pkm"
+#         factor: 0.000015
+#         factor_unit: "tCO2e/pkm"
+#       metro:
+#         unit: "pkm"
+#         factor: 0.000029
+#         factor_unit: "tCO2e/pkm"
+#       rail:
+#         unit: "pkm"
+#         factor: 0.000008
+#         factor_unit: "tCO2e/pkm"
+#       auto_rickshaw:
+#         unit: "vehicle_km"
+#         factor: 0.000087
+#         factor_unit: "tCO2e/vehicle_km"
+
+#   8:
+#     name: "8. Upstream leased assets"
+#     calculation_method: "activity_based"
+#     activities:
+#       electricity:
+#         unit: "MWh"
+#         factor: null
+#         factor_unit: "tCO2e/MWh"
+#       natural_gas:
+#         unit: "kWh"
+#         factor: null
+#         factor_unit: "tCO2e/kWh"
+#       diesel:
+#         unit: "L"
+#         factor: null
+#         factor_unit: "tCO2e/L"
+
+#   9:
+#     name: "9. Downstream transportation and distribution"
+#     calculation_method: "activity_based"
+#     activities:
+#       road_freight:
+#         unit: "tkm"
+#         factor: null
+#         factor_unit: "tCO2e/tkm"
+#       rail_freight:
+#         unit: "tkm"
+#         factor: 0.0000106
+#         factor_unit: "tCO2e/tkm"
+#       heavy_truck_12_20_mt:
+#         unit: "tkm"
+#         factor: 0.0000902
+#         factor_unit: "tCO2e/tkm"
+#       heavy_truck_20_30_mt:
+#         unit: "tkm"
+#         factor: 0.0000823
+#         factor_unit: "tCO2e/tkm"
+#       heavy_truck_30_50_mt:
+#         unit: "tkm"
+#         factor: 0.0000663
+#         factor_unit: "tCO2e/tkm"
+#       sea_freight:
+#         unit: "tkm"
+#         factor: null
+#         factor_unit: "tCO2e/tkm"
+#       air_freight:
+#         unit: "tkm"
+#         factor: null
+#         factor_unit: "tCO2e/tkm"
+
+#   10:
+#     name: "10. Processing of sold products"
+#     calculation_method: "downstream_processing_based"
+#     activities:
+#       electricity_processing:
+#         unit: "MWh"
+#         factor: null
+#         factor_unit: "tCO2e/MWh"
+#       fuel_processing:
+#         unit: "L"
+#         factor: null
+#         factor_unit: "tCO2e/L"
+#       material_processing:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+
+#   11:
+#     name: "11. Use of sold products"
+#     calculation_method: "lifetime_product_use"
+#     activities:
+#       electric_vehicle:
+#         unit: "MWh"
+#         factor: 0.675
+#         factor_unit: "tCO2/MWh"
+#       petrol_vehicle:
+#         unit: "L"
+#         factor: 0.002232
+#         factor_unit: "tCO2e/L"
+#       diesel_vehicle:
+#         unit: "L"
+#         factor: 0.002675
+#         factor_unit: "tCO2e/L"
+#       electronic_product_electricity:
+#         unit: "MWh"
+#         factor: 0.675
+#         factor_unit: "tCO2/MWh"
+
+#   12:
+#     name: "12. End-of-life treatment of sold products"
+#     calculation_method: "end_of_life_treatment"
+#     activities:
+#       steel_recycling:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       aluminium_recycling:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       plastic_recycling:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       landfill:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+#       incineration:
+#         unit: "t"
+#         factor: null
+#         factor_unit: "tCO2e/t"
+
+#   13:
+#     name: "13. Downstream leased assets"
+#     calculation_method: "activity_based"
+#     activities:
+#       electricity:
+#         unit: "MWh"
+#         factor: null
+#         factor_unit: "tCO2e/MWh"
+#       fuel:
+#         unit: "L"
+#         factor: null
+#         factor_unit: "tCO2e/L"
+
+#   14:
+#     name: "14. Franchises"
+#     calculation_method: "direct_emissions_data"
+#     activities:
+#       franchise_reported_emissions:
+#         unit: "tCO2e"
+#         factor: null
+#         factor_unit: null
+
+#   15:
+#     name: "15. Investments"
+#     calculation_method: "investment_attribution"
+#     activities:
+#       equity_investments:
+#         unit: "tCO2e"
+#         factor: null
+#         factor_unit: null
+#       debt_investments:
+#         unit: "tCO2e"
+#         factor: null
+#         factor_unit: null
+
+
+# Scope 3 factors. Units: tCO2e per one activity unit.
+# Values marked "table" come from the reference table supplied (approximate, kgCO2e = tCO2e per unit).
+# Ranges use the midpoint. Verify each value against the named source (ecoinvent, DEFRA, GLEC, CEA, PCAF)
+# for the reporting year before using totals in a customer report.
+# Values not in the reference table are kept from the earlier file and marked "kept".
+
 categories:
 
   1:
@@ -7,37 +388,40 @@ categories:
     activities:
       steel_virgin:
         unit: "t"
-        factor: null
+        factor: 2.0                  # table: ~2.0 kgCO2e/kg (ecoinvent, supplier EPD)
         factor_unit: "tCO2e/t"
       primary_aluminium:
         unit: "t"
-        factor: null
+        factor: 8.5                  # table: ~8-9 kgCO2e/kg, midpoint (ecoinvent)
         factor_unit: "tCO2e/t"
       cement:
         unit: "t"
-        factor: null
+        factor: 0.8                  # table: ~0.8 kgCO2e/kg (ecoinvent)
         factor_unit: "tCO2e/t"
       virgin_pe_plastic:
         unit: "t"
-        factor: null
+        factor: 2.0                  # table: ~2.0 kgCO2e/kg (ecoinvent)
         factor_unit: "tCO2e/t"
       copper:
         unit: "t"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/t"
       rubber:
         unit: "t"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/t"
       glass:
         unit: "t"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/t"
       electronic_components:
         unit: "t"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/t"
-
+      spend_based:
+        unit: "INR"
+        factor: null                 # table: sector-dependent, EEIO tables required
+        factor_unit: "tCO2e/INR"
 
   2:
     name: "2. Capital goods"
@@ -45,19 +429,19 @@ categories:
     activities:
       machinery:
         unit: "INR"
-        factor: null
+        factor: null                 # table: as Category 1, needs equipment-specific data
         factor_unit: "tCO2e/INR"
       industrial_equipment:
         unit: "INR"
-        factor: null
+        factor: null                 # table: as Category 1, needs equipment-specific data
         factor_unit: "tCO2e/INR"
       buildings:
         unit: "m2"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/m2"
       construction_materials:
         unit: "t"
-        factor: null
+        factor: 0.8                  # table: as Category 1, applied to cement as building material
         factor_unit: "tCO2e/t"
 
   3:
@@ -66,35 +450,35 @@ categories:
     activities:
       diesel_well_to_tank:
         unit: "L"
-        factor: 0.0008058
+        factor: 0.0008058            # kept. Table: ~0.6-0.7 kgCO2e/L. Current value is outside the table range.
         factor_unit: "tCO2e/L"
       petrol_well_to_tank:
         unit: "L"
-        factor: 0.0007137
+        factor: 0.0007137            # kept. Not in table.
         factor_unit: "tCO2e/L"
       natural_gas_well_to_tank:
         unit: "kWh"
-        factor: null
+        factor: 0.00003              # table: ~0.03 kgCO2e/kWh (DEFRA WTT)
         factor_unit: "tCO2e/kWh"
       purchased_electricity_upstream:
         unit: "MWh"
-        factor: null
+        factor: null                 # table gives India grid ~0.7 kg/kWh but no separate upstream value
         factor_unit: "tCO2e/MWh"
       electricity_transmission_distribution:
         unit: "MWh"
-        factor: 0.129
+        factor: 0.129                # kept. Table: T&D loss rate needed to apply to ~0.7 kg/kWh (CEA)
         factor_unit: "tCO2e/MWh"
       purchased_steam_upstream:
         unit: "MWh"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/MWh"
       purchased_heat_upstream:
         unit: "MWh"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/MWh"
       purchased_cooling_upstream:
         unit: "MWh"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/MWh"
 
   4:
@@ -103,31 +487,31 @@ categories:
     activities:
       road_freight:
         unit: "tkm"
-        factor: null
+        factor: 0.0001               # table: ~0.1 kgCO2e/t-km (DEFRA, GLEC)
         factor_unit: "tCO2e/tkm"
       rail_freight:
         unit: "tkm"
-        factor: 0.0000106
+        factor: 0.000025             # table: ~0.02-0.03 kgCO2e/t-km, midpoint (DEFRA, GLEC)
         factor_unit: "tCO2e/tkm"
       heavy_truck_12_20_mt:
         unit: "tkm"
-        factor: 0.0000902
+        factor: 0.0000902            # kept. Not in table.
         factor_unit: "tCO2e/tkm"
       heavy_truck_20_30_mt:
         unit: "tkm"
-        factor: 0.0000823
+        factor: 0.0000823            # kept. Not in table.
         factor_unit: "tCO2e/tkm"
       heavy_truck_30_50_mt:
         unit: "tkm"
-        factor: 0.0000663
+        factor: 0.0000663            # kept. Not in table.
         factor_unit: "tCO2e/tkm"
       sea_freight:
         unit: "tkm"
-        factor: null
+        factor: 0.000015             # table: sea container ~0.01-0.02 kgCO2e/t-km, midpoint (GLEC)
         factor_unit: "tCO2e/tkm"
       air_freight:
         unit: "tkm"
-        factor: null
+        factor: 0.00075              # table: ~0.5-1.0 kgCO2e/t-km, midpoint (DEFRA, GLEC)
         factor_unit: "tCO2e/tkm"
 
   5:
@@ -136,31 +520,31 @@ categories:
     activities:
       hazardous_landfill:
         unit: "t"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/t"
       non_hazardous_landfill:
         unit: "t"
-        factor: null
+        factor: 0.45                 # table: mixed waste to landfill ~0.45 kgCO2e/kg (DEFRA)
         factor_unit: "tCO2e/t"
       plastic_recycling:
         unit: "t"
-        factor: null
+        factor: 0.035                # table: recycling ~0.02-0.05 kgCO2e/kg, midpoint. Material-specific value preferred.
         factor_unit: "tCO2e/t"
       metal_recycling:
         unit: "t"
-        factor: null
+        factor: 0.035                # table: recycling ~0.02-0.05 kgCO2e/kg, midpoint. Material-specific value preferred.
         factor_unit: "tCO2e/t"
       paper_recycling:
         unit: "t"
-        factor: null
+        factor: 0.035                # table: recycling ~0.02-0.05 kgCO2e/kg, midpoint. Material-specific value preferred.
         factor_unit: "tCO2e/t"
       incineration:
         unit: "t"
-        factor: null
+        factor: 0.02                 # table: incineration with energy recovery ~0.02 kgCO2e/kg (DEFRA)
         factor_unit: "tCO2e/t"
       wastewater_treatment:
         unit: "m3"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/m3"
 
   6:
@@ -169,27 +553,27 @@ categories:
     activities:
       domestic_flight:
         unit: "pkm"
-        factor: null
+        factor: 0.00015              # table: short-haul economy ~0.15 kgCO2e/pkm (DEFRA)
         factor_unit: "tCO2e/pkm"
       international_flight:
         unit: "pkm"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/pkm"
       rail:
         unit: "pkm"
-        factor: 0.000008
+        factor: 0.000035             # table: ~0.03-0.04 kgCO2e/pkm, midpoint (DEFRA)
         factor_unit: "tCO2e/pkm"
       petrol_car:
         unit: "vehicle_km"
-        factor: null
+        factor: 0.00017              # table: average petrol car ~0.17 kgCO2e/km (DEFRA)
         factor_unit: "tCO2e/vehicle_km"
       bus:
         unit: "pkm"
-        factor: 0.000015
+        factor: 0.000015             # kept. Table bus range for Category 7 is ~0.03-0.1 kgCO2e/pkm. Current value is outside it.
         factor_unit: "tCO2e/pkm"
       hotel:
         unit: "night"
-        factor: null
+        factor: null                 # table: varies by country, DEFRA or local data
         factor_unit: "tCO2e/night"
 
   7:
@@ -198,31 +582,31 @@ categories:
     activities:
       petrol_car:
         unit: "vehicle_km"
-        factor: null
+        factor: 0.00017              # table: car ~0.17 kgCO2e/km (DEFRA)
         factor_unit: "tCO2e/vehicle_km"
       diesel_car:
         unit: "vehicle_km"
-        factor: null
+        factor: null                 # table gives generic car value only. Diesel-specific value needed.
         factor_unit: "tCO2e/vehicle_km"
       two_wheeler:
         unit: "vehicle_km"
-        factor: null
+        factor: 0.0001               # table: two-wheeler ~0.10 kgCO2e/km (DEFRA or local data)
         factor_unit: "tCO2e/vehicle_km"
       bus:
         unit: "pkm"
-        factor: 0.000015
+        factor: 0.00005              # table: bus ~0.03-0.1 kgCO2e/pkm, midpoint (replaces 0.000015 kept earlier)
         factor_unit: "tCO2e/pkm"
       metro:
         unit: "pkm"
-        factor: 0.000029
+        factor: 0.000029             # kept. Not in table.
         factor_unit: "tCO2e/pkm"
       rail:
         unit: "pkm"
-        factor: 0.000008
+        factor: 0.000008             # kept. Not in table.
         factor_unit: "tCO2e/pkm"
       auto_rickshaw:
         unit: "vehicle_km"
-        factor: 0.000087
+        factor: 0.000087             # kept. Not in table.
         factor_unit: "tCO2e/vehicle_km"
 
   8:
@@ -231,15 +615,15 @@ categories:
     activities:
       electricity:
         unit: "MWh"
-        factor: null
+        factor: 0.716                # table: same as Scope 2 grid factor (CEA). Matches ghg_factors.yaml.
         factor_unit: "tCO2e/MWh"
       natural_gas:
         unit: "kWh"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/kWh"
       diesel:
         unit: "L"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/L"
 
   9:
@@ -248,31 +632,31 @@ categories:
     activities:
       road_freight:
         unit: "tkm"
-        factor: null
+        factor: 0.0001               # table: same as Category 4 (DEFRA, GLEC)
         factor_unit: "tCO2e/tkm"
       rail_freight:
         unit: "tkm"
-        factor: 0.0000106
+        factor: 0.000025             # table: same as Category 4
         factor_unit: "tCO2e/tkm"
       heavy_truck_12_20_mt:
         unit: "tkm"
-        factor: 0.0000902
+        factor: 0.0000902            # kept
         factor_unit: "tCO2e/tkm"
       heavy_truck_20_30_mt:
         unit: "tkm"
-        factor: 0.0000823
+        factor: 0.0000823            # kept
         factor_unit: "tCO2e/tkm"
       heavy_truck_30_50_mt:
         unit: "tkm"
-        factor: 0.0000663
+        factor: 0.0000663            # kept
         factor_unit: "tCO2e/tkm"
       sea_freight:
         unit: "tkm"
-        factor: null
+        factor: 0.000015             # table: same as Category 4
         factor_unit: "tCO2e/tkm"
       air_freight:
         unit: "tkm"
-        factor: null
+        factor: 0.00075              # table: same as Category 4
         factor_unit: "tCO2e/tkm"
 
   10:
@@ -281,15 +665,15 @@ categories:
     activities:
       electricity_processing:
         unit: "MWh"
-        factor: null
+        factor: 0.716                # table: grid factor x electricity use (CEA)
         factor_unit: "tCO2e/MWh"
       fuel_processing:
         unit: "L"
-        factor: null
+        factor: null                 # process-specific
         factor_unit: "tCO2e/L"
       material_processing:
         unit: "t"
-        factor: null
+        factor: null                 # process-specific
         factor_unit: "tCO2e/t"
 
   11:
@@ -298,20 +682,20 @@ categories:
     activities:
       electric_vehicle:
         unit: "MWh"
-        factor: 0.675
-        factor_unit: "tCO2/MWh"
+        factor: 0.716                # table: grid factor x electricity use (CEA). Replaces 0.675 kept earlier.
+        factor_unit: "tCO2e/MWh"
       petrol_vehicle:
         unit: "L"
-        factor: 0.002232
+        factor: 0.002232             # kept. Not in table.
         factor_unit: "tCO2e/L"
       diesel_vehicle:
         unit: "L"
-        factor: 0.002675
+        factor: 0.0027               # table: diesel combustion ~2.7 kgCO2e/L (DEFRA)
         factor_unit: "tCO2e/L"
       electronic_product_electricity:
         unit: "MWh"
-        factor: 0.675
-        factor_unit: "tCO2/MWh"
+        factor: 0.716                # table: grid factor x electricity use (CEA)
+        factor_unit: "tCO2e/MWh"
 
   12:
     name: "12. End-of-life treatment of sold products"
@@ -319,23 +703,23 @@ categories:
     activities:
       steel_recycling:
         unit: "t"
-        factor: null
+        factor: null                 # material-specific, not in table
         factor_unit: "tCO2e/t"
       aluminium_recycling:
         unit: "t"
-        factor: null
+        factor: null                 # material-specific, not in table
         factor_unit: "tCO2e/t"
       plastic_recycling:
         unit: "t"
-        factor: null
+        factor: 0.035                # table: same as Category 5 recycling, midpoint
         factor_unit: "tCO2e/t"
       landfill:
         unit: "t"
-        factor: null
+        factor: 0.45                 # table: same as Category 5 landfill
         factor_unit: "tCO2e/t"
       incineration:
         unit: "t"
-        factor: null
+        factor: 0.02                 # table: same as Category 5 incineration
         factor_unit: "tCO2e/t"
 
   13:
@@ -344,11 +728,11 @@ categories:
     activities:
       electricity:
         unit: "MWh"
-        factor: null
+        factor: 0.716                # table: same as Category 8 (CEA)
         factor_unit: "tCO2e/MWh"
       fuel:
         unit: "L"
-        factor: null
+        factor: null                 # not in table
         factor_unit: "tCO2e/L"
 
   14:
@@ -357,7 +741,7 @@ categories:
     activities:
       franchise_reported_emissions:
         unit: "tCO2e"
-        factor: null
+        factor: null                 # reported value entered directly, no factor
         factor_unit: null
 
   15:
@@ -366,9 +750,9 @@ categories:
     activities:
       equity_investments:
         unit: "tCO2e"
-        factor: null
+        factor: null                 # PCAF attribution, investee data required
         factor_unit: null
       debt_investments:
         unit: "tCO2e"
-        factor: null
+        factor: null                 # PCAF attribution, investee data required
         factor_unit: null

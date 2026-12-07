@@ -1,0 +1,27 @@
+# Scope 1 stationary combustion factors.
+# factor_kg_co2e_per_unit: kg CO2e per one billing unit (CO2 + CH4 + N2O).
+# Source: India-specific NCV (INCCA / BUR III) combined with IPCC stationary combustion factors.
+stationary_combustion:
+  "Diesel (HSD)":
+    unit: "L"
+    factor_kg_co2e_per_unit: 2.68
+  "Natural gas (SCM)":
+    unit: "SCM"
+    factor_kg_co2e_per_unit: 2.00
+  "Natural gas (MMBtu)":
+    unit: "MMBtu"
+    factor_kg_co2e_per_unit: 59.25
+  "LPG":
+    unit: "kg"
+    factor_kg_co2e_per_unit: 2.99
+  "Furnace oil / LDO":
+    unit: "L"
+    factor_kg_co2e_per_unit: 3.04
+  "Indian non-coking coal":
+    unit: "t"
+    factor_kg_co2e_per_unit: 1661
+  "Biomass / briquettes":
+    unit: "t"
+    # Range is about 15 to 20 kg CO2e per tonne (CH4 and N2O only).
+    # Enter one value, with its source, before reporting.
+    factor_kg_co2e_per_unit: null

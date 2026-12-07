@@ -1,0 +1,11 @@
+industry: "Thermal power plant"
+processes:
+  generation_210_mw_and_above:
+    label: "Units of 210 MW and above"
+    limits: {PM: 150, SO2: null, NOx: null}
+    verified: "ocr_check"
+  generation_below_210_mw:
+    label: "Units below 210 MW"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "Limit not legible in OCR. Read the page image before filling."
+    verified: "pending"

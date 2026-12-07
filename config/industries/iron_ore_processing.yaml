@@ -1,0 +1,8 @@
+industry: "Iron ore processing"
+processes:
+  de_dusting_unit:
+    label: "De-dusting unit stack"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "Stack height H = 7.4 Q^0.5 is stated in the rule."
+    verified: "ocr_check"
+    

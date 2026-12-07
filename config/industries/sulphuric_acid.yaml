@@ -1,0 +1,7 @@
+industry: "Sulphuric acid plant"
+processes:
+  sulphuric_acid_tail_gas:
+    label: "Tail gas stack (depends on plant capacity)"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "SO2 existing/new: up to 300 t/day 1370/1250; above 300 t/day 1250/950. Acid mist: up to 300 t/day 90/70; above 300 t/day 70/50."
+    verified: "ocr_check"

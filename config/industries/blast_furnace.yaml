@@ -1,0 +1,12 @@
+industry: "Iron and steel: blast furnace"
+processes:
+  blast_furnace_stack:
+    label: "Blast furnace stack"
+    limits: {PM: 50, SO2: 250, NOx: 150}
+    notes: "Existing units. New units: PM 30, SO2 200, NOx 150."
+    verified: "ocr_check"
+  blast_furnace_space_dedusting:
+    label: "Space dedusting / other BF stacks"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "New units: PM 50."
+    verified: "ocr_check"

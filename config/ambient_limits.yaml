@@ -1,12 +1,62 @@
-# NAAQS 2009 limits. Units: ug/m3, except CO in mg/m3.
-# Category A = ecologically sensitive areas. Category B = industrial, residential, rural and other areas.
+# NAAQS 2009 (CPCB Gazette notification, 18 November 2009, pages 2-4).
+# Each pollutant lists its standards. basis: 24h, 8h, 1h or annual.
+# limit: A = ecologically sensitive area, B = industrial, residential, rural and other area.
 category: B
 
 pollutants:
-  "PM2.5": {unit: "µg/m³", basis: "24h", limit: {A: 60, B: 60}}
-  "PM10":  {unit: "µg/m³", basis: "24h", limit: {A: 100, B: 100}}
-  "SO2":   {unit: "µg/m³", basis: "24h", limit: {A: 80, B: 80}}
-  "NO2":   {unit: "µg/m³", basis: "24h", limit: {A: 80, B: 80}}
-  "O3":    {unit: "µg/m³", basis: "8h",  limit: {A: 100, B: 100}}
-  "CO":    {unit: "mg/m³", basis: "8h",  limit: {A: 2, B: 2}}
-  "NH3":   {unit: "µg/m³", basis: "24h", limit: {A: 400, B: 400}}
+  SO2:
+    unit: "µg/m³"
+    standards:
+      - {basis: "24h", limit: {A: 80, B: 80}}
+      - {basis: "annual", limit: {A: 20, B: 50}}
+  NO2:
+    unit: "µg/m³"
+    standards:
+      - {basis: "24h", limit: {A: 80, B: 80}}
+      - {basis: "annual", limit: {A: 30, B: 40}}
+  PM10:
+    unit: "µg/m³"
+    standards:
+      - {basis: "24h", limit: {A: 100, B: 100}}
+      - {basis: "annual", limit: {A: 60, B: 60}}
+  PM2.5:
+    unit: "µg/m³"
+    standards:
+      - {basis: "24h", limit: {A: 60, B: 60}}
+      - {basis: "annual", limit: {A: 40, B: 40}}
+  O3:
+    unit: "µg/m³"
+    standards:
+      - {basis: "8h", limit: {A: 100, B: 100}}
+      - {basis: "1h", limit: {A: 180, B: 180}}
+  Pb:
+    unit: "µg/m³"
+    standards:
+      - {basis: "24h", limit: {A: 1.0, B: 1.0}}
+      - {basis: "annual", limit: {A: 0.50, B: 0.50}}
+  CO:
+    unit: "mg/m³"
+    standards:
+      - {basis: "8h", limit: {A: 2, B: 2}}
+      - {basis: "1h", limit: {A: 4, B: 4}}
+  NH3:
+    unit: "µg/m³"
+    standards:
+      - {basis: "24h", limit: {A: 400, B: 400}}
+      - {basis: "annual", limit: {A: 100, B: 100}}
+  Benzene:
+    unit: "µg/m³"
+    standards:
+      - {basis: "annual", limit: {A: 5, B: 5}}
+  BaP:
+    unit: "ng/m³"
+    standards:
+      - {basis: "annual", limit: {A: 1, B: 1}}
+  As:
+    unit: "ng/m³"
+    standards:
+      - {basis: "annual", limit: {A: 6, B: 6}}
+  Ni:
+    unit: "ng/m³"
+    standards:
+      - {basis: "annual", limit: {A: 20, B: 20}}

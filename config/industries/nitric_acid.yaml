@@ -1,0 +1,7 @@
+industry: "Nitric acid plant"
+processes:
+  nitric_acid_plant:
+    label: "Nitric acid plant"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "NOx limit is 3 kg NOx per tonne of weak acid (before concentration), not mg/Nm3."
+    verified: "ocr_check"

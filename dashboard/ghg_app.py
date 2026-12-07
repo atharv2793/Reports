@@ -790,6 +790,7 @@ from system.ghg.calc import (
 )
 from system.ghg.export import summarise, to_excel, to_pdf
 from system.ghg.importer import SOURCES, TEMPLATE_CSV, UNITS, read_upload, validate
+from dashboard.scope1_app import render_scope1
 from system.ghg.scope3 import (
     DIRECT_UNIT,
     activity_name,
@@ -1378,24 +1379,109 @@ def monthly_by_scope(s: pd.DataFrame) -> pd.Series:
     return s.groupby("period")["tco2e"].sum()
 
 
+def scope1_monthly() -> pd.Series:
+    """Stationary combustion tCO2e per month, from the Scope 1 register."""
+    from system.ghg.scope1 import load_fuels, stationary_rows
+    conn = connect(DB)
+    data = read_all(conn)
+    conn.close()
+    data = data[data["scope"] == 1].copy()
+    if data.empty:
+        return pd.Series(dtype=float)
+    d = stationary_rows(data, load_fuels()).dropna(subset=["tco2e"])
+    if d.empty:
+        return pd.Series(dtype=float)
+    return d.groupby("period")["tco2e"].sum()
+
+
 def all_scopes_monthly() -> pd.DataFrame:
-    """One row per month (YYYY-MM) with Scope 2 and Scope 3 tCO2e. Scope 1 is not calculated yet."""
+    """One row per month (YYYY-MM) with Scope 1, 2 and 3 tCO2e."""
+    s1 = scope1_monthly()
     s2 = monthly_by_scope(load_scope(2))
     s3_data, _ = scope3_data()
     s3 = monthly_by_scope(s3_data)
-    m = pd.concat([s2.rename("Scope 2"), s3.rename("Scope 3")], axis=1).fillna(0.0)
+    m = pd.concat(
+        [s1.rename("Scope 1"), s2.rename("Scope 2"), s3.rename("Scope 3")], axis=1
+    ).fillna(0.0)
     if m.empty:
-        return pd.DataFrame(columns=["period", "year", "month", "Scope 2", "Scope 3"])
+        return pd.DataFrame(columns=["period", "year", "month", "Scope 1", "Scope 2", "Scope 3"])
     m = m.reset_index().rename(columns={"index": "period"})
     m["year"] = m["period"].str[:4].astype(int)
     m["month"] = m["period"].str[5:7].astype(int)
     return m
 
 
+# def all_scopes_section():
+#     st.caption(
+#         "All scopes combined. Scope 2 uses the electricity, steam, heating and cooling registers with their factors. "
+#         "Scope 3 uses approved factors only. Scope 1 is not calculated yet, so it shows 0."
+#     )
+#     SCOPE_COLORS = {
+#         "Scope 1": "rgb(31, 119, 180)",
+#         "Scope 2": "rgb(255, 127, 14)",
+#         "Scope 3": "rgb(44, 160, 44)",
+#     }
+
+#     m = all_scopes_monthly()
+#     if m.empty:
+#         st.info("No Scope 2 or Scope 3 data yet. Enter data in the Scope 2 or Scope 3 tabs first.")
+#         return
+
+#     years = sorted(m["year"].unique())
+#     year = st.selectbox("Year", years, index=len(years) - 1, key="all_year")
+
+#     yr = m[m["year"] == year][["month", "Scope 1", "Scope 2", "Scope 3"]]
+#     full = pd.DataFrame({"month": range(1, 13)}).merge(yr, on="month", how="left").fillna(0.0)
+    
+#     full["Month"] = [calendar.month_abbr[mo] for mo in full["month"]]
+#     full["Total"] = full["Scope 1"] + full["Scope 2"] + full["Scope 3"]
+
+#     year_total = float(full["Total"].sum())
+#     months_with = full[full["Total"] > 0]
+#     avg_total = float(months_with["Total"].mean()) if not months_with.empty else 0.0
+
+#     m1, m2, m3 = st.columns(3)
+#     m1.metric(f"{year} total", f"{year_total:,.2f} tCO₂e")
+#     m2.metric("Average per month (months with data)", f"{avg_total:,.2f} tCO₂e")
+#     m3.metric("Months with data", f"{len(months_with)} of 12")
+
+#     fig = go.Figure()
+#     for scope_name in ["Scope 1", "Scope 2", "Scope 3"]:
+#         fig.add_trace(go.Bar(
+#             x=full["Month"],
+#             y=full[scope_name],
+#             name=scope_name,
+#             marker_color=SCOPE_COLORS[scope_name],
+#         ))
+#     fig.update_layout(
+#         barmode="stack",
+#         height=480,
+#         margin=dict(l=10, r=10, t=70, b=90),
+#         title=dict(text=f"Total tCO₂e by month, {year}", x=0, y=0.97),
+#         xaxis_title="Month",
+#         yaxis_title="tCO₂e",
+#         legend=dict(orientation="h", yanchor="top", y=-0.2, xanchor="left", x=0, title_text=""),
+#     )
+#     st.plotly_chart(fig, use_container_width=True, key=f"all_stack_{year}")
+
+#     st.subheader(f"{year}: month-wise emissions (tCO₂e)")
+#     table = full[["Month", "Scope 1", "Scope 2", "Scope 3", "Total"]].copy()
+#     avg_row = {
+#         "Month": "Average",
+#         "Scope 1": round(float(months_with["Scope 1"].mean()) if not months_with.empty else 0.0, 2),
+#         "Scope 2": round(float(months_with["Scope 2"].mean()) if not months_with.empty else 0.0, 2),
+#         "Scope 3": round(float(months_with["Scope 3"].mean()) if not months_with.empty else 0.0, 2),
+#         "Total": round(avg_total, 2),
+#     }
+#     table = pd.concat([table.round(2), pd.DataFrame([avg_row])], ignore_index=True)
+#     st.dataframe(table, use_container_width=True, hide_index=True)
+#     st.caption("Average is taken over months that have data. Scope 1 stays 0 until it is calculated.")
+
+
 def all_scopes_section():
     st.caption(
-        "All scopes combined. Scope 2 uses the electricity, steam, heating and cooling registers with their factors. "
-        "Scope 3 uses approved factors only. Scope 1 is not calculated yet, so it shows 0."
+        "All scopes combined. Scope 1 covers stationary combustion. Scope 2 uses the electricity, "
+        "steam, heating and cooling registers with their factors. Scope 3 uses approved factors only."
     )
     SCOPE_COLORS = {
         "Scope 1": "rgb(31, 119, 180)",
@@ -1405,15 +1491,20 @@ def all_scopes_section():
 
     m = all_scopes_monthly()
     if m.empty:
-        st.info("No Scope 2 or Scope 3 data yet. Enter data in the Scope 2 or Scope 3 tabs first.")
+        st.info("No Scope 1, 2 or 3 data yet. Enter data in the Scope tabs first.")
         return
 
-    years = sorted(m["year"].unique())
-    year = st.selectbox("Year", years, index=len(years) - 1, key="all_year")
+    years = list(range(2024, 2031))
+    default_year = datetime.now().year
+    year = st.selectbox(
+        "Year",
+        years,
+        index=years.index(default_year) if default_year in years else len(years) - 1,
+        key="all_year",
+    )
 
-    yr = m[m["year"] == year][["month", "Scope 2", "Scope 3"]]
+    yr = m[m["year"] == year][["month", "Scope 1", "Scope 2", "Scope 3"]]
     full = pd.DataFrame({"month": range(1, 13)}).merge(yr, on="month", how="left").fillna(0.0)
-    full["Scope 1"] = 0.0
     full["Month"] = [calendar.month_abbr[mo] for mo in full["month"]]
     full["Total"] = full["Scope 1"] + full["Scope 2"] + full["Scope 3"]
 
@@ -1426,6 +1517,7 @@ def all_scopes_section():
     m2.metric("Average per month (months with data)", f"{avg_total:,.2f} tCO₂e")
     m3.metric("Months with data", f"{len(months_with)} of 12")
 
+    # 1. Stacked bar chart by month
     fig = go.Figure()
     for scope_name in ["Scope 1", "Scope 2", "Scope 3"]:
         fig.add_trace(go.Bar(
@@ -1445,6 +1537,40 @@ def all_scopes_section():
     )
     st.plotly_chart(fig, use_container_width=True, key=f"all_stack_{year}")
 
+    # 2. Pie chart: share of the year's total by scope, below the stacked chart
+    totals = {s: float(full[s].sum()) for s in ["Scope 1", "Scope 2", "Scope 3"]}
+    st.subheader(f"{year}: share of total tCO₂e by scope")
+    if year_total > 0:
+        pie = go.Figure(go.Pie(
+            labels=list(totals.keys()),
+            values=list(totals.values()),
+            marker=dict(colors=[SCOPE_COLORS[s] for s in totals]),
+            texttemplate="%{label}<br>%{value:,.2f} tCO₂e<br>%{percent}",
+            textposition="outside",
+            hovertemplate="%{label}<br>%{value:,.2f} tCO₂e (%{percent})<extra></extra>",
+            sort=False,
+        ))
+        pie.update_layout(
+            height=420,
+            margin=dict(l=10, r=10, t=30, b=10),
+            showlegend=True,
+            legend=dict(orientation="h", yanchor="top", y=-0.05, xanchor="left", x=0),
+        )
+        st.plotly_chart(pie, use_container_width=True, key=f"all_pie_{year}")
+
+        breakdown = pd.DataFrame([
+            {
+                "Scope": s,
+                "tCO₂e": round(totals[s], 2),
+                "Share (%)": round(100 * totals[s] / year_total, 1),
+            }
+            for s in totals
+        ])
+        st.dataframe(breakdown, use_container_width=True, hide_index=True)
+    else:
+        st.info(f"No emissions recorded for {year}, so the pie chart is empty.")
+
+    # 3. Month-wise table
     st.subheader(f"{year}: month-wise emissions (tCO₂e)")
     table = full[["Month", "Scope 1", "Scope 2", "Scope 3", "Total"]].copy()
     avg_row = {
@@ -1454,9 +1580,21 @@ def all_scopes_section():
         "Scope 3": round(float(months_with["Scope 3"].mean()) if not months_with.empty else 0.0, 2),
         "Total": round(avg_total, 2),
     }
-    table = pd.concat([table.round(2), pd.DataFrame([avg_row])], ignore_index=True)
+    total_row = {
+        "Month": "Total",
+        "Scope 1": round(float(full["Scope 1"].sum()), 2),
+        "Scope 2": round(float(full["Scope 2"].sum()), 2),
+        "Scope 3": round(float(full["Scope 3"].sum()), 2),
+        "Total": round(year_total, 2),
+    }
+    table = pd.concat(
+        [table.round(2), pd.DataFrame([avg_row, total_row])],
+        ignore_index=True,
+    )
     st.dataframe(table, use_container_width=True, hide_index=True)
-    st.caption("Average is taken over months that have data. Scope 1 stays 0 until it is calculated.")
+    st.caption("Average is taken over months that have data. Total is the sum of all 12 months.")
+
+
 
 
 def render_ghg():
@@ -1471,7 +1609,7 @@ def render_ghg():
     if scope == "All scopes":
         all_scopes_section()
     elif scope == "Scope 1":
-        scope1_placeholder()
+        render_scope1()
     elif scope == "Scope 2":
         scope2_section()
     else:

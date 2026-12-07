@@ -1,0 +1,82 @@
+industry: "Integrated Iron and Steel Plant - Steel Making Shop (BOF) and Allied Units"
+processes:
+  bof_converters_existing:
+    label: "Stack emissions - Converters Blowing/Lancing operation (Existing Units)"
+    limits: {PM: 300, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3. New Units: Should be with gas recovery."
+    verified: "pdf_extract"
+  bof_secondary_emission_stack_existing:
+    label: "Stack emissions - Secondary Emission Stack: Secondary refining etc. (Existing Units)"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3. New Units: Should be with gas recovery."
+    verified: "pdf_extract"
+  bof_dedusting_existing:
+    label: "Stack emissions - De-dusting of de-sulphurisation (Existing Units)"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  bof_dedusting_new:
+    label: "Stack emissions - De-dusting of de-sulphurisation (New Units)"
+    limits: {PM: 50, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  bof_fugitive_existing:
+    label: "Fugitive emissions - Steel Making Shop BOF (Existing Units)"
+    limits: {PM: 4000, SO2: 200, NOx: 150}
+    notes: "PM is PM10 (<10 microns) in ug/m^3; SO2 and NOx in ug/m^3. CO (8 hr / 1 hr): 5000 / 10,000 ug/m^3; Lead at Converter floor: 2 ug/m^3."
+    verified: "pdf_extract"
+  bof_fugitive_new:
+    label: "Fugitive emissions - Steel Making Shop BOF (New Units)"
+    limits: {PM: 3000, SO2: 150, NOx: 150}
+    notes: "PM is PM10 (<10 microns) in ug/m^3; SO2 and NOx in ug/m^3. CO (8 hr / 1 hr): 5000 / 10,000 ug/m^3; Lead at Converter floor: 2 ug/m^3."
+    verified: "pdf_extract"
+  rolling_mills_stack:
+    label: "Rolling Mills emission standard"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  reheating_furnaces_sensitive_area:
+    label: "Re-Heating (Reverberatory) Furnaces - Sensitive area"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  reheating_furnaces_other_area:
+    label: "Re-Heating (Reverberatory) Furnaces - Other area"
+    limits: {PM: 250, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  arc_furnaces:
+    label: "Arc Furnaces emission standard"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  induction_furnaces:
+    label: "Induction Furnaces emission standard"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  cupola_foundry_less_than_3tph:
+    label: "Cupola Foundry - Melting capacity less than 3 tonne/hr"
+    limits: {PM: 450, SO2: 300, NOx: null}
+    notes: "PM in mg/Nm^3; SO2 in mg/Nm^3 corrected at 12% CO2."
+    verified: "pdf_extract"
+  cupola_foundry_3tph_and_above:
+    label: "Cupola Foundry - Melting capacity 3 tonne/hr and above"
+    limits: {PM: 150, SO2: 300, NOx: null}
+    notes: "PM in mg/Nm^3; SO2 in mg/Nm^3 corrected at 12% CO2."
+    verified: "pdf_extract"
+  calcination_plant_upto_40tpd:
+    label: "Calcination Plant Lime Kiln/Dolomite Kiln - Capacity up to 40 t/day"
+    limits: {PM: 500, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  calcination_plant_above_40tpd:
+    label: "Calcination Plant Lime Kiln/Dolomite Kiln - Capacity above 40 t/day"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"
+  refractory_unit:
+    label: "Refractory Unit emission standard"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"

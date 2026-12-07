@@ -1,0 +1,42 @@
+industry: "Asbestos, Chlor Alkali, Large Pulp & Paper, Reheating Furnaces, and Foundries"
+processes:
+  asbestos_manufacturing:
+    label: "All types of Asbestos manufacturing units - Total dust"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "0.5 fibre/cc for one year from notification; 0.2 fibre/cc after one year from notification (fibre >5 um length, <3 um diameter, aspect ratio >=3)."
+    verified: "pdf_extract"
+  chlor_alkali_mercury_cell:
+    label: "Chlor Alkali (Caustic soda) - Mercury Cell (Mercury from hydrogen gasholder stack)"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "0.2 mg/m^3 (normal). All processes: Chlorine (from hypo tower) 15.0 mg/m^3 (normal); Hydrochloric acid vapour and mist (from HCl plant) 35.0 mg/m^3 (normal)."
+    verified: "pdf_extract"
+  large_pulp_and_paper:
+    label: "Large pulp and paper - Emissions"
+    limits: {PM: 250, SO2: null, NOx: null}
+    notes: "PM 250 mg/m^3 (normal) for 3 years from Environment (Protection) Second Amendment Rules, 1989, then 15 mg/m^3 (normal). H2S: 10 mg/m^3 (normal)."
+    verified: "pdf_extract"
+  reheating_furnaces_sensitive:
+    label: "Reheating (Reverberatory) Furnaces - Sensitive area (All sizes)"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "Concentration in mg/m^3 (normal)."
+    verified: "pdf_extract"
+  reheating_furnaces_other:
+    label: "Reheating (Reverberatory) Furnaces - Other area (All sizes)"
+    limits: {PM: 450, SO2: null, NOx: null}
+    notes: "Concentration in mg/m^3 (normal)."
+    verified: "pdf_extract"
+  foundry_cupola_less_than_3mtph:
+    label: "Foundries - Cupola melting rate less than 3 MT/hr"
+    limits: {PM: 450, SO2: null, NOx: null}
+    notes: "PM in mg/m^3 (normal). Stack height at least 6x cupola diameter beyond charging door."
+    verified: "pdf_extract"
+  foundry_cupola_3mtph_and_above:
+    label: "Foundries - Cupola melting rate 3 MT/hr and above"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/m^3 (normal). Stack height at least 6x cupola diameter beyond charging door."
+    verified: "pdf_extract"
+  foundry_arc_and_induction_furnaces:
+    label: "Foundries - Arc Furnace and Induction furnaces (All sizes)"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/m^3 (normal). Fume collection required before stack discharge."
+    verified: "pdf_extract"

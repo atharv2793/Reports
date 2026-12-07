@@ -1,0 +1,22 @@
+industry: "Aluminium plants"
+processes:
+  alumina_raw_material_handling:
+    label: "Alumina plant - Raw material handling (Primary and secondary crusher)"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "Particulate matter limit in PDF."
+    verified: "pdf_extract"
+  alumina_precipitation_area:
+    label: "Alumina plant - Precipitation area"
+    limits: {PM: 250, SO2: null, NOx: null}
+    notes: "Particulate matter limit in PDF."
+    verified: "pdf_extract"
+  alumina_calcination:
+    label: "Alumina plant - Calcination"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "Carbon monoxide: 1% max.; Stack height: H = 14(Q)^0.3 where Q is SO2 emission rate in kg/hr."
+    verified: "pdf_extract"
+  smelter_pot_room:
+    label: "Smelter plant - Pot room"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM limit in PDF. Total fluoride: 2.8 kg/ton (Soderberg Technology) and 0.8 kg/t (Pre-baked Technology) by 31st December 2006."
+    verified: "pdf_extract"

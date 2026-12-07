@@ -1,0 +1,32 @@
+industry: "Ceramic industry"
+processes:
+  kiln_tunnel_top_hat_chamber:
+    label: "Kilns - Tunnel, Top Hat, Chamber"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3 (oxygen reference level 18% for A(c)). Fluoride: 10 mg/Nm^3; Chloride: 100 mg/Nm^3; SO2 standard is via stack height limits based on daily coal consumption."
+    verified: "pdf_extract"
+  kiln_down_draft:
+    label: "Kilns - Down-draft"
+    limits: {PM: 1200, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3 (oxygen reference level 8% for A(b)). Fluoride: 10 mg/Nm^3; Chloride: 100 mg/Nm^3."
+    verified: "pdf_extract"
+  kiln_shuttle:
+    label: "Kilns - Shuttle"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3. Fluoride: 10 mg/Nm^3; Chloride: 100 mg/Nm^3."
+    verified: "pdf_extract"
+  kiln_vertical_shaft:
+    label: "Kilns - Vertical shaft kiln"
+    limits: {PM: 250, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3 (oxygen reference level 8% for A(d)). Fluoride: 10 mg/Nm^3."
+    verified: "pdf_extract"
+  kiln_tank_furnace:
+    label: "Kilns - Tank furnace"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3 (oxygen reference level 8% for A(e)). Fluoride: 10 mg/Nm^3."
+    verified: "pdf_extract"
+  dry_raw_materials_handling:
+    label: "Raw material handling, processing and operations - Dry raw materials handling and processing operations"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3."
+    verified: "pdf_extract"

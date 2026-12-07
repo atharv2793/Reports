@@ -1,0 +1,27 @@
+industry: "Petrol/Kerosene Gensets and Diesel Engines (up to 800 kW and >0.8 MW)"
+processes:
+  petrol_kerosene_gensets:
+    label: "Generator Sets Run on Petrol and Kerosene"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "CO <250 g/kW-hr for all classes; HC+NOx (g/kW-hr): Class 1 (<=99 cc) <=12, Class 2 (99-225 cc) <=10, Class 3 (>225 cc) <=8."
+    verified: "pdf_extract"
+  new_diesel_genset_upto_19kw:
+    label: "New diesel engine for Genset - Upto 19 kW"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "NOx+HC <=7.5 g/kW-hr; CO <=3.5 g/kW-hr; PM <=0.3 g/kW-hr; Smoke limit <=0.7 m^-1."
+    verified: "pdf_extract"
+  new_diesel_genset_19_to_75kw:
+    label: "New diesel engine for Genset - More than 19 kW upto 75 kW"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "NOx+HC <=4.7 g/kW-hr; CO <=3.5 g/kW-hr; PM <=0.3 g/kW-hr; Smoke limit <=0.7 m^-1."
+    verified: "pdf_extract"
+  new_diesel_genset_75_to_800kw:
+    label: "New diesel engine for Genset - More than 75 kW upto 800 kW"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "NOx+HC <=4.0 g/kW-hr; CO <=3.5 g/kW-hr; PM <=0.2 g/kW-hr; Smoke limit <=0.7 m^-1."
+    verified: "pdf_extract"
+  diesel_engines_above_800kw:
+    label: "Diesel Engines (>0.8 MW / 800 kW) for Power Plant / Genset"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "At 15% O2 dry basis: NOx (as NO2) in ppmv: Before 1.7.2003: 970 (Cat A <=75 MW) / 1100 (Cat B <=150 MW), 710 (Cat A >75 MW) / 1100 (Cat B >150 MW); 1.7.2003-1.7.2005: 710; On/after 1.7.2005: 360. NMHC (as C): 150 mg/Nm^3; PM: HSD & LDO 75 mg/Nm^3, Furnace Oils LSHS & FO 150 mg/Nm^3 (Cat A) / 100 mg/Nm^3 (Cat B); CO: 150 mg/Nm^3."
+    verified: "pdf_extract"

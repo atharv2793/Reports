@@ -1,0 +1,7 @@
+industry: "Common Hazardous Waste Incinerator"
+processes:
+  incinerator_stack:
+    label: "Emission from Incinerator"
+    limits: {PM: 50, SO2: 200, NOx: 400}
+    notes: "Limits in mg/Nm^3 corrected to 11% oxygen on dry basis. NOx is (NO and NO2 Expressed as NO2). Also specified: HCl 50, CO 100, Total Organic Carbon 20, HF 4 (all mg/Nm^3); Total dioxins and furans 0.1 ngTEQ/Nm^3; heavy metals limits also listed."
+    verified: "pdf_extract"

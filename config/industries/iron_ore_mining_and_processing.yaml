@@ -1,0 +1,12 @@
+industry: "Iron Ore Mining and Ore Processing"
+processes:
+  de_dusting_unit_stack:
+    label: "Stack for De-dusting Unit"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "PM unit in PDF is '100 Mg/Nm^3' (stack emission). Minimum stack height 15.0 m and at least 2.50 m above top-most point of nearby building/shed/plant; formula H = 74 Q^0.20 (PM in tonne/hr)."
+    verified: "pdf_extract"
+  fugitive_emission_areas:
+    label: "Fugitive emission sources (Mine face/Benches, Haul Roads/Service Road, Crushing Plant, Screening Plant, Ore Storage & Loading, Waste dump)"
+    limits: {PM: 1200, SO2: null, NOx: null}
+    notes: "Fugitive PM limit is 1200 ug/m^3 monitored in predominant downwind direction at 25.0 +- 2.0 m from source."
+    verified: "pdf_extract"

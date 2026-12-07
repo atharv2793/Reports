@@ -1,0 +1,17 @@
+industry: "Calcium Carbide and Carbon Black"
+processes:
+  calcium_carbide_kiln:
+    label: "Calcium Carbide - Particulate Matter Emissions: Kiln"
+    limits: {PM: 250, SO2: null, NOx: null}
+    notes: "250 mg/Nm^3."
+    verified: "pdf_extract"
+  calcium_carbide_arc_furnace:
+    label: "Calcium Carbide - Particulate Matter Emissions: Arc Furnace"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "150 mg/Nm^3."
+    verified: "pdf_extract"
+  carbon_black_pm:
+    label: "Carbon Black - Particulate Matter Emission"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "150 mg/Nm^3."
+    verified: "pdf_extract"

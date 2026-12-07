@@ -1,0 +1,7 @@
+industry: "Electroplating, Anodizing Industry"
+processes:
+  compulsory_and_process_emissions:
+    label: "Emission Standards (units with water consumption >= 5 m^3/day)"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "Limits in mg/m^3 unless stated. Compulsory: Acid mist (HCl & H2SO4) 50. Nickel & Chromium plating: Nickel 5, Hexavalent Chromium 0.5. Zinc, Copper or Cadmium plating: Lead 10, Cyanides (Total) 5. Stack height >= 10 m above ground level or 3 m above top of shed/building, whichever is more."
+    verified: "pdf_extract"

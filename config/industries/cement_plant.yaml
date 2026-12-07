@@ -1,0 +1,37 @@
+industry: "Cement Plant (without coprocessing)"
+processes:
+  rotary_kiln_on_or_after_notification:
+    label: "Rotary Kiln without coprocessing - Commissioned on or after date of notification"
+    limits: {PM: 30, SO2: null, NOx: 600}
+    notes: "PM in mg/Nm^3 (w.e.f. 01-01-2016) anywhere in country; NOx is Nitrogen Dioxide (NO2) in mg/Nm^3 (w.e.f. 01-06-2015) anywhere in country, corrected to 10% O2 on dry basis. SO2 limit is not listed in the table (stack height H = 14(Q)^0.3 or min 30 m)."
+    verified: "pdf_extract"
+  rotary_kiln_before_notification_critically_polluted_or_urban:
+    label: "Rotary Kiln without coprocessing - Before notification (critically polluted area or urban centres >1.0 lakh or within 5.0 km radius)"
+    limits: {PM: 50, SO2: null, NOx: 800}
+    notes: "PM in mg/Nm^3 (w.e.f. 01-01-2015); NOx is NO2 in mg/Nm^3 (w.e.f. 01-01-2016) anywhere in country."
+    verified: "pdf_extract"
+  rotary_kiln_before_notification_other_area:
+    label: "Rotary Kiln without coprocessing - Before notification (other than critically polluted area or urban centres)"
+    limits: {PM: 100, SO2: null, NOx: 800}
+    notes: "PM in mg/Nm^3 (w.e.f. 01-01-2015); NOx is NO2 in mg/Nm^3 (w.e.f. 01-01-2016) anywhere in country."
+    verified: "pdf_extract"
+  standalone_clinker_grinding_or_blending:
+    label: "Standalone Clinker Grinding Plant or Blending Plant"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3 (w.e.f. 01-01-2015) anywhere in the country."
+    verified: "pdf_extract"
+  vertical_shaft_kiln_on_or_after_notification:
+    label: "Vertical Shaft Kiln (without coprocessing) - On or after date of notification"
+    limits: {PM: 50, SO2: 200, NOx: 500}
+    notes: "Limits in mg/Nm^3. PM w.e.f. 01-06-2016 anywhere in country; SO2 w.e.f. 01-06-2016; NOx (NO2) w.e.f. 01-06-2016."
+    verified: "pdf_extract"
+  vertical_shaft_kiln_before_notification_critically_polluted_or_urban:
+    label: "Vertical Shaft Kiln (without coprocessing) - Before notification (critically polluted area or urban centres >1.0 lakh or within 5 km radius)"
+    limits: {PM: 75, SO2: 200, NOx: 500}
+    notes: "Limits in mg/Nm^3. PM w.e.f. 01-06-2016 (100 w.e.f. 01-06-2015); SO2 and NOx (NO2) w.e.f. 01-06-2016."
+    verified: "pdf_extract"
+  vertical_shaft_kiln_before_notification_other_area:
+    label: "Vertical Shaft Kiln (without coprocessing) - Before notification (other than critically polluted area or urban centres)"
+    limits: {PM: 150, SO2: 200, NOx: 500}
+    notes: "Limits in mg/Nm^3. PM w.e.f. 01-01-2015; SO2 and NOx (NO2) w.e.f. 01-06-2016."
+    verified: "pdf_extract"

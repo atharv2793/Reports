@@ -1,0 +1,32 @@
+industry: "Grain Processing and Brick Kilns"
+processes:
+  grain_processing_1_to_3_tph:
+    label: "Grain Processing, Flour Mills, Paddy Processing, Pulse Making or Grinding Mills - Capacity 1 to 3 tonne/hr"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM concentration in mg/Nm^3; stack height 12 m or >=2 m above top-most point of building/shed/plant."
+    verified: "pdf_extract"
+  grain_processing_more_than_3_tph:
+    label: "Grain Processing, Flour Mills, Paddy Processing, Pulse Making or Grinding Mills - Capacity More than 3 tonne/hr"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "PM concentration in mg/Nm^3; stack height 12 m or >=2 m above top-most point of building/shed/plant."
+    verified: "pdf_extract"
+  brick_kiln_btk_small:
+    label: "Brick Kilns - Bull's Trench Kiln (BTK) Small (<4.50 m trench width)"
+    limits: {PM: 1000, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3; min stack height 22 m (or 12 m with induced draft fan >=50 mm WG)."
+    verified: "pdf_extract"
+  brick_kiln_btk_medium_large:
+    label: "Brick Kilns - Bull's Trench Kiln (BTK) Medium (4.50-6.75 m) and Large (>6.75 m)"
+    limits: {PM: 750, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3. Medium min stack 27 m (or 15 m with ID fan >=50 mm WG); Large min stack 30 m (or 17 m with ID fan >=50 mm WG)."
+    verified: "pdf_extract"
+  brick_kiln_ddk:
+    label: "Brick Kilns - Down-Draft Kiln (DDK) Small/Medium/Large"
+    limits: {PM: 1200, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3; min stack height 12 m (small <15,000 bricks/day), 15 m (medium 15,000-30,000), 18 m (large >30,000)."
+    verified: "pdf_extract"
+  brick_kiln_vsk:
+    label: "Brick Kilns - Vertical Shaft Kiln (VSK) Small/Medium/Large"
+    limits: {PM: 250, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3; min stack height 11 m (small 1-3 shafts, <15,000 bricks/day), 14 m (medium 4-6 shafts, 15,000-30,000), 16 m (large >=7 shafts, >30,000)."
+    verified: "pdf_extract"

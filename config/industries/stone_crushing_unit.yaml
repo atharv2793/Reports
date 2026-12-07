@@ -1,0 +1,12 @@
+industry: "Stone-crushing unit"
+processes:
+  spm_sl_11:
+    label: "Suspended particulate matter (Sl. No. 11)"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "Suspended particulate matter measured between 3 m and 10 m from any process equipment shall not exceed 600 micro-grammes per cubic metre."
+    verified: "pdf_extract"
+  spm_sl_37:
+    label: "Suspended Particulate Matter (SPM) (Sl. No. 37)"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "SPM contribution value at 40 m from a controlled isolated unit or unit in a cluster should be less than 600 mg/Nm^3 (monitored twice a month for all 12 months), alongside required pollution control measures."
+    verified: "pdf_extract"

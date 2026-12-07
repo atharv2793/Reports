@@ -1,1 +1,1 @@
-carbon_black:arc_furnace
+sintering:sintering_stack

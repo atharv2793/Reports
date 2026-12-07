@@ -1,0 +1,17 @@
+industry: "Boilers and Stack Height Limits"
+processes:
+  small_boilers_sl_34:
+    label: "Small boilers (Sl. No. 34) - Particulate matter"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "Capacity <2 ton/hr: 1600; 2 to 15 ton/hr: 1200; >15 ton/hr: 150 (table header on p. 48; see also Sl. No. 70)."
+    verified: "pdf_extract"
+  small_boilers_sl_70:
+    label: "Boilers (Small) (Sl. No. 70) - Particulate matter"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "Steam generation capacity (ton/hour): <2: 1200 mg/Nm^3; 2 to <10: 800 mg/Nm^3; 10 to <15: 600 mg/Nm^3; 15 and above: 150 mg/Nm^3 (reference 12% CO2; stack height H = 14 Q^0.3, min 11 m, or 400 mg/Nm^3 SO2 with control equipment & min 11 m stack)."
+    verified: "pdf_extract"
+  agri_residue_boilers_sl_59_and_97:
+    label: "Agriculture residue fired Boilers (including bagasse) (Sl. No. 59) / Boilers Using Agriculture Waste (Sl. No. 97)"
+    limits: {PM: 250, SO2: null, NOx: null}
+    notes: "Step grate: 250; Horse shoe/pulsating grate: 500 (12% CO2); Spreader stroker: 800 in Sl. No. 59 (12% CO2) and 500 (12% CO2) in Sl. No. 97."
+    verified: "pdf_extract"

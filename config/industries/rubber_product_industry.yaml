@@ -1,0 +1,7 @@
+industry: "Rubber Processing and Rubber Product Industry"
+processes:
+  rubber_product_emission:
+    label: "Emission Standards - Rubber Product Industry (Moulded, Extruded, Calendared/Fabricated, Rubber Reclamation, Latex based Unit)"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "Concentration not to exceed in mg/Nm^3: Particulate matter 150, Volatile Organic Compounds 50. Not applicable to SSI units. Fugitive emission stack height 12 m or 2 m above roof top of shed/building, whichever is more."
+    verified: "pdf_extract"

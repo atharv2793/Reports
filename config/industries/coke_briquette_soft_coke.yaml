@@ -1,0 +1,27 @@
+industry: "Beehive Hard Coke Oven, Briquette Industry (Coal), and Soft Coke Industry"
+processes:
+  beehive_hard_coke_new:
+    label: "Beehive hard coke oven - New unit"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM 150 mg/Nm^3 (corrected to 6% CO2); Hydrocarbons: 25 ppm. Min stack height 20 m."
+    verified: "pdf_extract"
+  beehive_hard_coke_existing:
+    label: "Beehive hard coke oven - Existing units"
+    limits: {PM: 350, SO2: null, NOx: null}
+    notes: "PM 350 mg/Nm^3 (corrected to 6% CO2); existing units to comply with new unit standards after 4 years from notification."
+    verified: "pdf_extract"
+  coal_briquette_less_than_10t:
+    label: "Briquette Industry (Coal) - Capacity less than 10 tonnes"
+    limits: {PM: 350, SO2: null, NOx: null}
+    notes: "PM 350 mg/Nm^3 (corrected to 6% CO2); min stack height 20 m."
+    verified: "pdf_extract"
+  coal_briquette_10t_or_more:
+    label: "Briquette Industry (Coal) - Capacity 10 tonnes or more"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "PM 150 mg/Nm^3 (corrected to 6% CO2); min stack height 20 m; wet scrubbing system required."
+    verified: "pdf_extract"
+  soft_coke_industry:
+    label: "Soft Coke Industry - Particulate matter"
+    limits: {PM: 350, SO2: null, NOx: null}
+    notes: "PM 350 mg/Nm^3 (corrected to 6% CO2); wet scrubbing with by-product recovery system."
+    verified: "pdf_extract"

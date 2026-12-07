@@ -1,0 +1,32 @@
+industry: "Sponge Iron Plant"
+processes:
+  rotary_kiln_coal:
+    label: "Emission Standards - Rotary Kiln (Coal)"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3 normalized at 12% CO2. CO: 1% (Vol./Vol.). Stack height H = 14.0 Q^0.3 (min 30.0 m) based on SO2 (kg/hr)."
+    verified: "pdf_extract"
+  rotary_kiln_gas:
+    label: "Emission Standards - Rotary Kiln (Gas)"
+    limits: {PM: 50, SO2: null, NOx: null}
+    notes: "PM in mg/Nm^3 normalized at 12% CO2. CO: 1% (Vol./Vol.)."
+    verified: "pdf_extract"
+  de_dusting_unit_existing:
+    label: "Emission Standards - De-dusting unit (Existing unit)"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "PM in mg/m^3. Minimum stack height 30.0 m."
+    verified: "pdf_extract"
+  de_dusting_unit_new:
+    label: "Emission Standards - De-dusting unit (New unit)"
+    limits: {PM: 50, SO2: null, NOx: null}
+    notes: "PM in mg/m^3. Minimum stack height 30.0 m."
+    verified: "pdf_extract"
+  fugitive_existing_unit:
+    label: "Fugitive Emission Standards - Particulate matter (Existing unit)"
+    limits: {PM: 3000, SO2: null, NOx: null}
+    notes: "Limit in ug/m^3 monitored at 10.0 m from source; existing industry to comply with 2000 ug/m^3 after one year from date of notification."
+    verified: "pdf_extract"
+  fugitive_new_unit:
+    label: "Fugitive Emission Standards - Particulate matter (New unit)"
+    limits: {PM: 2000, SO2: null, NOx: null}
+    notes: "Limit in ug/m^3 monitored at 10.0 m from source."
+    verified: "pdf_extract"

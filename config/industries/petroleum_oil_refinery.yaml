@@ -1,0 +1,37 @@
+industry: "Petroleum Oil Refinery"
+processes:
+  furnace_boiler_captive_power_gas_existing:
+    label: "Furnace, Boiler and Captive Power Plant - Gas (Existing Refineries)"
+    limits: {PM: null, SO2: 50, NOx: 350}
+    notes: "Limits in mg/Nm^3. For mixed fuel (gas and liquid), limit is computed based on heat supplied by gas and liquid fuels."
+    verified: "pdf_extract"
+  furnace_boiler_captive_power_gas_new:
+    label: "Furnace, Boiler and Captive Power Plant - Gas (New Refinery)"
+    limits: {PM: null, SO2: 50, NOx: 250}
+    notes: "Limits in mg/Nm^3. CO: 100 mg/Nm^3; H2S in fuel gas: 150 mg/Nm^3."
+    verified: "pdf_extract"
+  furnace_boiler_captive_power_liquid_existing:
+    label: "Furnace, Boiler and Captive Power Plant - Liquid (Existing Refineries)"
+    limits: {PM: 100, SO2: 1700, NOx: 450}
+    notes: "Limits in mg/Nm^3. CO: 150 mg/Nm^3; Ni+V: 5 mg/Nm^3; H2S in fuel gas: 150 mg/Nm^3; Sulphur content in liquid fuel: 1.0 weight%."
+    verified: "pdf_extract"
+  furnace_boiler_captive_power_liquid_new:
+    label: "Furnace, Boiler and Captive Power Plant - Liquid (New Refinery)"
+    limits: {PM: 50, SO2: 850, NOx: 350}
+    notes: "Limits in mg/Nm^3. CO: 150 mg/Nm^3; Ni+V: 5 mg/Nm^3; H2S in fuel gas: 150 mg/Nm^3; Sulphur content in liquid fuel: 0.5 weight%."
+    verified: "pdf_extract"
+  fcc_regenerators_existing_other_feed:
+    label: "FCC Regenerators - Other than Hydro processed FCC feed (Existing refineries)"
+    limits: {PM: 100, SO2: 1700, NOx: 450}
+    notes: "Limits in mg/Nm^3. CO: 400 mg/Nm^3; Ni+V: 5 mg/Nm^3; Opacity: 30%."
+    verified: "pdf_extract"
+  fcc_regenerators_existing_hydro_processed:
+    label: "FCC Regenerators - Hydro processed FCC feed (Existing refineries)"
+    limits: {PM: 100, SO2: 500, NOx: 400}
+    notes: "Limits in mg/Nm^3. CO: 400 mg/Nm^3; Ni+V: 5 mg/Nm^3; Opacity: 30%."
+    verified: "pdf_extract"
+  fcc_regenerators_new:
+    label: "FCC Regenerators - New Refinery / FCC Commissioned"
+    limits: {PM: 50, SO2: null, NOx: 350}
+    notes: "PM and NOx in mg/Nm^3. SO2: 500 mg/Nm^3 (for hydro-processed feed) or 850 mg/Nm^3 (for other feed). CO: 300 mg/Nm^3; Ni+V: 2 mg/Nm^3; Opacity: 30%."
+    verified: "pdf_extract"

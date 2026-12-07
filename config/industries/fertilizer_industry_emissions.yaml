@@ -1,0 +1,17 @@
+industry: "Fertilizer Industry - Emissions"
+processes:
+  phosphatic_fertilizers:
+    label: "Phosphatic Fertilizers (Fluoride and particulate)"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "Phosphoric acid manufacturing / Granulation, mixing and grinding of rock: 25 mg/Nm^3 as total Fluoride; 150 mg/Nm^3 of particulate matter emission."
+    verified: "pdf_extract"
+  urea_prilling_tower_prior_1982:
+    label: "Urea Prilling Tower - Commissioned prior to 1-1-1982"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "150 mg/Nm^3 or 2 kg/tonne of product particulate matter."
+    verified: "pdf_extract"
+  urea_prilling_tower_after_1982:
+    label: "Urea Prilling Tower - Commissioned after 1-1-1982"
+    limits: {PM: 50, SO2: null, NOx: null}
+    notes: "50 mg/Nm^3 or 0.5 kg/tonne of product particulate matter."
+    verified: "pdf_extract"

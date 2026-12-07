@@ -1,0 +1,52 @@
+industry: "Coal Mines, Refractory Industry, Cashew Seed Processing, and Plaster of Paris"
+processes:
+  coal_mines_new:
+    label: "New Coal Mines - Ambient Air at 500 m downwind"
+    limits: {PM: null, SO2: 120, NOx: 120}
+    notes: "24-hr values in ug/m^3: SO2 120 (Annual 80), NO2 120 (Annual 80), SPM 500 (Annual 360), RPM (<10 um) 250 (Annual 180)."
+    verified: "pdf_extract"
+  coal_mines_existing_table2:
+    label: "Existing Coal Mines (Table II coalfields) - Ambient Air at 500 m downwind"
+    limits: {PM: null, SO2: 120, NOx: 120}
+    notes: "24-hr values in ug/m^3: SO2 120 (Annual 80), NO2 120 (Annual 80), SPM 600 (Annual 430), RPM (<10 um) 300 (Annual 215)."
+    verified: "pdf_extract"
+  coal_mines_jharia_raniganj_bokaro:
+    label: "Coal Mines in Jharia, Raniganj, Bokaro - Ambient Air at 500 m downwind"
+    limits: {PM: null, SO2: 120, NOx: 120}
+    notes: "24-hr values in ug/m^3: SO2 120 (Annual 80), NO2 120 (Annual 80), SPM 700 (Annual 500), RPM (<10 um) 300 (Annual 250)."
+    verified: "pdf_extract"
+  refractory_ddk_coal:
+    label: "Refractory Industry - Down Draft Kiln (Fuel: Coal) Small/Medium/Large"
+    limits: {PM: 350, SO2: null, NOx: null}
+    notes: "PM 350 mg/Nm^3 (corrected at 6% CO2); fugitive emission <=10 mg/m^3."
+    verified: "pdf_extract"
+  refractory_other_than_ddk_coal:
+    label: "Refractory Industry - Other than Down Draft Kiln (Fuel: Coal)"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "PM (mg/Nm^3, corrected at 6% CO2): Small 300, Medium 200, Large 150."
+    verified: "pdf_extract"
+  refractory_box_tunnel_ddk_gas_lpg_fo:
+    label: "Refractory Industry - Box, Tunnel, Down Draft Kiln etc. (Natural Gas/Producer Gas/LPG/combo/FO secondary)"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "PM (mg/Nm^3, corrected at 6% CO2): Small 200, Medium/Large 150."
+    verified: "pdf_extract"
+  refractory_rotary_kiln_fo:
+    label: "Refractory Industry - Rotary Kiln (Fuel: Furnace Oil)"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "PM (mg/Nm^3, corrected at 6% CO2): Small 200, Medium/Large 150."
+    verified: "pdf_extract"
+  cashew_seed_processing:
+    label: "Cashew Seed Processing Industry - Particulate matter"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "PM (mg/Nm^3, corrected at 4% CO2): Roasting 250 (stack >=20 m), Cooking (roasted shell/deoiled cake fuel) 150 (stack >=15 m), Borma Oven Heater 150 (stack >=15 m)."
+    verified: "pdf_extract"
+  plaster_of_paris_upto_30tpd:
+    label: "Plaster of Paris Industry - Production capacity upto 30 tpd"
+    limits: {PM: 500, SO2: null, NOx: null}
+    notes: "Crusher 500 mg/Nm^3, Calciner 500 mg/Nm^3, Furnace/Grinder 150 mg/Nm^3; fugitive PM 2,000 ug/m^3 at 10 +- 1 m."
+    verified: "pdf_extract"
+  plaster_of_paris_above_30tpd:
+    label: "Plaster of Paris Industry - Production capacity above 30 tpd"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "Crusher/Calciner/Furnace/Grinder 150 mg/Nm^3; fugitive PM 2,000 ug/m^3 at 10 +- 1 m."
+    verified: "pdf_extract"

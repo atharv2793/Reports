@@ -1,0 +1,12 @@
+industry: "Organic Chemicals Manufacturing Industry and Pharmaceuticals Industry - Incinerators"
+processes:
+  organic_chemicals_incinerator:
+    label: "Organic Chemicals Manufacturing Industry - Emission Standards for Incinerator"
+    limits: {PM: 50, SO2: 200, NOx: null}
+    notes: "PM (30+ min / ~300 L) and SO2 (30 min) in mg/Nm^3. Also specified: HCl 50 mg/Nm^3 (30 min), CO 100 mg/Nm^3 (daily average), Total Organic Carbon 20 mg/Nm^3 (30 min), Total Dioxins & Furans: Existing 0.2 ng TEQ/Nm^3 (0.1 by 1st Jan 2014) & New 0.1 ng TEQ/Nm^3 (8 hr), Sb+As+Pb+Cr+Co+Cu+Mn+Ni+V+Cd+Th+Hg and compounds 1.5 mg/Nm^3 (2 hr). Corrected to 11% O2 dry basis; min chimney height 30 m."
+    verified: "pdf_extract"
+  pharmaceuticals_incinerator:
+    label: "Pharmaceuticals (Manufacturing and Formulation) Industry - Emission from Incinerator"
+    limits: {PM: 50, SO2: 200, NOx: null}
+    notes: "PM (30+ min / ~300 L) and SO2 (30 min) in mg/Nm^3. Also specified: HCl 50 mg/Nm^3 (30 min), CO 100 mg/Nm^3 (daily average), Total Organic Carbon 20 mg/Nm^3 (30 min), Total Dioxins & Furans: Existing 0.2 ng TEQ/Nm^3 (0.1 within 5 yrs) & New 0.1 ng TEQ/Nm^3 (8 hr), Sb+As+Pb+Cr+Co+Cu+Mn+Ni+V+Cd+Th+Hg and compounds 1.5 mg/Nm^3 (2 hr). Corrected to 11% O2 dry basis; min chimney height 30 m."
+    verified: "pdf_extract"

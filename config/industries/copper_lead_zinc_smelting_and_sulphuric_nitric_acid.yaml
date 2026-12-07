@@ -1,0 +1,57 @@
+industry: "Copper, Lead or Zinc Smelting Plant and Sulphuric Acid / Nitric Acid Plant"
+processes:
+  smelting_concentrator_existing:
+    label: "Copper, Lead or Zinc Smelting - Concentrator (Existing Units)"
+    limits: {PM: 100, SO2: null, NOx: null}
+    notes: "Particulate Matter in mg/Nm^3."
+    verified: "pdf_extract"
+  smelting_concentrator_new:
+    label: "Copper, Lead or Zinc Smelting - Concentrator (New Unit)"
+    limits: {PM: 75, SO2: null, NOx: null}
+    notes: "Particulate Matter in mg/Nm^3."
+    verified: "pdf_extract"
+  smelting_so2_recovery_existing_upto_300tpd:
+    label: "Smelting SO2 Recovery Unit - Existing Unit (Capacity upto 300 tonne/day)"
+    limits: {PM: null, SO2: 1370, NOx: null}
+    notes: "SO2 in mg/Nm^3; Acid Mist/Sulphur Trioxide: 90 mg/Nm^3."
+    verified: "pdf_extract"
+  smelting_so2_recovery_new_upto_300tpd:
+    label: "Smelting SO2 Recovery Unit - New Unit (Capacity upto 300 tonne/day)"
+    limits: {PM: null, SO2: 1250, NOx: null}
+    notes: "SO2 in mg/Nm^3; Acid Mist/Sulphur Trioxide: 70 mg/Nm^3."
+    verified: "pdf_extract"
+  smelting_so2_recovery_existing_above_300tpd:
+    label: "Smelting SO2 Recovery Unit - Existing Unit (Capacity above 300 tonne/day)"
+    limits: {PM: null, SO2: 1250, NOx: null}
+    notes: "SO2 in mg/Nm^3; Acid Mist/Sulphur Trioxide: 70 mg/Nm^3."
+    verified: "pdf_extract"
+  smelting_so2_recovery_new_above_300tpd:
+    label: "Smelting SO2 Recovery Unit - New Unit (Capacity above 300 tonne/day)"
+    limits: {PM: null, SO2: 950, NOx: null}
+    notes: "SO2 in mg/Nm^3; Acid Mist/Sulphur Trioxide: 50 mg/Nm^3."
+    verified: "pdf_extract"
+  nitric_acid_nox:
+    label: "Nitric Acid - Emission of Oxides of Nitrogen"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "3 kg of oxides of nitrogen per tonne of weak acid (before concentration) produced."
+    verified: "pdf_extract"
+  sulphuric_acid_existing_upto_300tpd:
+    label: "Sulphuric Acid Plant - Existing Unit (upto 300 tonne/day)"
+    limits: {PM: null, SO2: 1370, NOx: null}
+    notes: "SO2 in mg/Nm^3; Acid Mist/Sulphur Trioxide: 90 mg/Nm^3."
+    verified: "pdf_extract"
+  sulphuric_acid_new_upto_300tpd:
+    label: "Sulphuric Acid Plant - New Unit (upto 300 tonne/day)"
+    limits: {PM: null, SO2: 1250, NOx: null}
+    notes: "SO2 in mg/Nm^3; Acid Mist/Sulphur Trioxide: 70 mg/Nm^3."
+    verified: "pdf_extract"
+  sulphuric_acid_existing_above_300tpd:
+    label: "Sulphuric Acid Plant - Existing Unit (Above 300 tonne/day)"
+    limits: {PM: null, SO2: 1250, NOx: null}
+    notes: "SO2 in mg/Nm^3; Acid Mist/Sulphur Trioxide: 70 mg/Nm^3."
+    verified: "pdf_extract"
+  sulphuric_acid_new_above_300tpd:
+    label: "Sulphuric Acid Plant - New Unit (Above 300 tonne/day)"
+    limits: {PM: null, SO2: 950, NOx: null}
+    notes: "SO2 in mg/Nm^3; Acid Mist/Sulphur Trioxide: 50 mg/Nm^3."
+    verified: "pdf_extract"

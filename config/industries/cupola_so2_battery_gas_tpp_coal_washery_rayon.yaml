@@ -1,0 +1,37 @@
+industry: "Cupola SO2, Battery Manufacturing, Gas/Naphtha TPP, Coal Washeries, and Rayon Industry"
+processes:
+  cupola_furnace_so2:
+    label: "Cupola furnace - Sulphur dioxide (SO2)"
+    limits: {PM: null, SO2: 300, NOx: null}
+    notes: "300 mg/Nm^3 at 12% CO2 correction."
+    verified: "pdf_extract"
+  lead_acid_battery_casting_oxide_paste_assembling:
+    label: "Lead Acid Battery - Grid casting, Oxide manufacturing, Paste mixing, Assembling"
+    limits: {PM: 25, SO2: null, NOx: null}
+    notes: "PM 25 mg/Nm^3; Lead 10 mg/Nm^3. PVC section PM: 150 mg/Nm^3. Min stack height 30 m."
+    verified: "pdf_extract"
+  dry_cell_battery:
+    label: "Dry Cell Manufacturing Industry - Emissions"
+    limits: {PM: 50, SO2: null, NOx: null}
+    notes: "PM 50 mg/Nm^3; Manganese as Mn 5 mg/Nm^3. Min stack height 30 m."
+    verified: "pdf_extract"
+  secondary_lead_smelters:
+    label: "Secondary Lead Smelters - Emissions"
+    limits: {PM: 50, SO2: null, NOx: null}
+    notes: "PM 50 mg/Nm^3; Lead as Pb 10 mg/Nm^3; min stack height 30 m."
+    verified: "pdf_extract"
+  gas_naphtha_tpp:
+    label: "Gas/naphtha-based Thermal Power Plants - NOx limits"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "Existing units: 150 ppm (v/v) at 15% excess O2. New units (w.e.f. 1-6-1999): >=400 MW: 50 ppm natural gas / 100 ppm naphtha; <400 to 100 MW: 75 ppm natural gas / 100 ppm naphtha; <100 MW or conventional boiler: 100 ppm."
+    verified: "pdf_extract"
+  coal_washeries_fugitive_and_crushers:
+    label: "Coal Washeries - Fugitive SPM and Crushers/Pulverisers"
+    limits: {PM: 150, SO2: null, NOx: null}
+    notes: "Fugitive SPM delta at 25-30 m downwind/leeward <= 150 ug/m^3; crushers/pulverisers PM <= 150 mg/Nm^3 through >=30 m stack (or adequate water sprinkling)."
+    verified: "pdf_extract"
+  rayon_industry_cs2_h2s:
+    label: "Rayon Industry - CS2 and H2S"
+    limits: {PM: null, SO2: null, NOx: null}
+    notes: "Uncontrolled CS2 emission: VSF EQ = 125 kg CS2/t fibre, VFY EQ = 225 kg CS2/t fibre; stack height H = 11 Q^0.41 - 3 Vs D/u (min 30 m). Ambient air norms: CS2 = 100 mg/m^3, H2S = 150 mg/m^3 (24-hr average)."
+    verified: "pdf_extract"

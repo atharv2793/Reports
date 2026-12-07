@@ -6,10 +6,11 @@ import pandas as pd
 import streamlit as st
 import yaml
 
-from system.compliance.evaluator import get_selected_furnace, load_limits
+from system.compliance.industries import get_selection, load_industries
+from system.compliance.evaluator import load_limits
 from system.report.pdf import build_report_pdf
 from system.report.report_facts import (
-    NAMES, POLLUTANTS, build_facts, load_frame, month_label, rule_narrative, text_key,
+    NAMES, POLLUTANTS, build_facts, load_frame, rule_narrative, text_key,
 )
 
 CFG = yaml.safe_load(open("config/settings.yaml", encoding="utf-8"))
@@ -45,10 +46,6 @@ plt.rcParams.update({
 @st.cache_data(ttl=60)
 def frame():
     return load_frame(CFG["database"]["path"])
-
-
-def is_over(v, lim) -> bool:
-    return lim is not None and v > lim
 
 
 def colour_for(v, lim) -> str:
@@ -191,10 +188,22 @@ def render_report():
         st.info("No data yet. Run `python -m simulator.generate_history` first.")
         return
 
-    # furnace = get_selected_furnace()
-    # limits = load_all_furnaces()[furnace]
-    furnace = get_selected_furnace() or "none"
+    # Industry and process names for the report title and caption
+    industries = load_industries()
+    ind_key, proc_key = get_selection(industries)
+    if ind_key is None or proc_key is None:
+        st.info("No industry or process is selected.")
+        return
+    ind_label = industries[ind_key]["label"]
+    proc_label = industries[ind_key]["processes"][proc_key]["label"]
     limits = load_limits()
+
+    # Stack report covers only the pollutants that have a limit for the selected process
+    active = [p for p in POLLUTANTS if limits.get(p) is not None]
+    if not active:
+        st.info(f"{ind_label} - {proc_label} has no stack limits, so no report is produced.")
+        return
+
     keys = sorted(int(k) for k in df["key"].unique())
     years = sorted({k // 100 for k in keys})
     now = pd.Timestamp.now(tz="Asia/Kolkata")
@@ -218,18 +227,20 @@ def render_report():
         return
 
     f = build_facts(df, start_key, end_key, limits)
+    # Keep only pollutants with a limit
+    f["pollutants"] = {p: v for p, v in f["pollutants"].items() if p in active}
     if not f["pollutants"]:
-        st.info(f"No data for {f['period']}.")
+        st.info(f"No stack data for {f['period']}.")
         return
 
     multi_month = not f["single_month"]
     multi_year = len(f["years"]) > 1
 
+    limit_text = ", ".join(f"{p} {limits[p]}" for p in active)
     st.header(f"Report: {f['period']}")
     st.caption(
-        f"Furnace: {furnace}. Limits: PM {limits['PM']}, SO2 {limits['SO2']}, "
-        f"NOx {limits['NOx'] or 'none'} {UNIT}. 15-minute values, IST. "
-        "Green: at or below the limit. Red: above the limit."
+        f"Industry: {ind_label}. Process: {proc_label}. Limits: {limit_text} {UNIT}. "
+        "15-minute values, IST. Green: at or below the limit. Red: above the limit."
     )
 
     # Headline numbers: average coloured against the limit
@@ -237,9 +248,7 @@ def render_report():
     for col, (p, v) in zip(cols, f["pollutants"].items()):
         o = v["overall"]
         lim = o["limit"]
-        if lim is None:
-            colour, status = GREY, "no limit set"
-        elif o["mean"] > lim:
+        if o["mean"] > lim:
             colour, status = RED, f"above limit {lim}"
         else:
             colour, status = GREEN, f"within limit {lim}"
@@ -251,35 +260,29 @@ def render_report():
             f"<small>peak {o['max']} at {o['max_time']}</small>",
             unsafe_allow_html=True,
         )
-        if o["over"] is None:
-            col.metric("Intervals above limit", "no limit")
-        else:
-            col.metric("Intervals above limit", f"{o['over']} of {o['intervals']}",
-                       f"{o['over_pct']}% of time", delta_color="off")
+        col.metric("Intervals above limit", f"{o['over']} of {o['intervals']}",
+                   f"{o['over_pct']}% of time", delta_color="off")
 
-    # 1. Summary table with average and max coloured against the limit
+    # 1. Summary table
     st.header("1. Summary by pollutant")
     rows = []
     for p, v in f["pollutants"].items():
         o = v["overall"]
-        lim = o["limit"]
         rows.append({
             "Pollutant": NAMES[p],
             f"Average ({UNIT})": o["mean"],
             "Min": o["min"],
             "Max": o["max"],
             "Peak time": o["max_time"],
-            "Limit": "none" if lim is None else lim,
-            "Intervals above limit": "no limit" if o["over"] is None else o["over"],
-            "Share above limit (%)": "no limit" if o["over_pct"] is None else o["over_pct"],
+            "Limit": o["limit"],
+            "Intervals above limit": o["over"],
+            "Share above limit (%)": o["over_pct"],
         })
     summary = pd.DataFrame(rows)
 
     def colour_row(row):
         styles = [""] * len(row)
         lim = row["Limit"]
-        if lim == "none":
-            return styles
         for col in [f"Average ({UNIT})", "Max"]:
             idx = list(row.index).index(col)
             ok = row[col] <= lim
@@ -299,8 +302,7 @@ def render_report():
                 row = yr_rows.setdefault(y["label"], {"Year": y["label"]})
                 row[f"{NAMES[p]} average"] = y["mean"]
                 row[f"{NAMES[p]} change vs previous year (%)"] = y["change_pct"]
-                row[f"{NAMES[p]} intervals above limit"] = (
-                    "no limit" if y["over"] is None else y["over"])
+                row[f"{NAMES[p]} intervals above limit"] = y["over"]
         st.dataframe(pd.DataFrame(list(yr_rows.values())),
                      use_container_width=True, hide_index=True)
 
@@ -312,7 +314,7 @@ def render_report():
             for m in v["monthly"]:
                 row = mo_rows.setdefault(m["label"], {"Month": m["label"]})
                 row[f"{NAMES[p]} average"] = m["mean"]
-                row[f"{NAMES[p]} above limit"] = "no limit" if m["over"] is None else m["over"]
+                row[f"{NAMES[p]} above limit"] = m["over"]
         st.dataframe(pd.DataFrame(list(mo_rows.values())),
                      use_container_width=True, hide_index=True)
 
@@ -328,7 +330,7 @@ def render_report():
             if multi_year:
                 charts.append(fig_year_by_month(v, p))
                 charts.append(fig_yearly(v, p))
-            if multi_month and v["overall"]["limit"] is not None:
+            if multi_month:
                 charts.append(fig_contravention(v, p))
             for fig in charts:
                 st.pyplot(fig)
@@ -352,7 +354,7 @@ def render_report():
             "Peak time": t["max_time"],
             f"Peak ({UNIT})": t["max"],
             f"Daily average ({UNIT})": t["mean"],
-            "Above limit": "no limit" if lim is None else ("yes" if is_over(t["max"], lim) else "no"),
+            "Above limit": "yes" if t["max"] > lim else "no",
         } for t in v["top_days"]])
         st.caption("Highest daily peaks")
         st.dataframe(peaks, use_container_width=True, hide_index=True)
@@ -379,7 +381,7 @@ def render_report():
     try:
         pdf_bytes = build_report_pdf(
             figs, edited,
-            title=f"Stack Emission Report: {f['period']} (furnace: {furnace})",
+            title=f"Stack Emission Report: {f['period']} ({ind_label} - {proc_label})",
         )
     finally:
         for fig in figs:

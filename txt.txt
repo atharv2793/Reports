@@ -6,6 +6,43 @@ python -m simulator.ambient_opcua_server
 python -m system.collector.ambient_collector
 python -m streamlit run dashboard/app.py
 
+
+
+-------------------------------------------------------
+python -m simulator.generate_history
+python -m simulator.generate_ambient
+python -m simulator.opcua_server
+python -m system.main
+python -m simulator.ambient_opcua_server
+python -m system.collector.ambient_collector
+python -m streamlit run dashboard/app.py
+
+
+
+python -m simulator.opcua_server
+python -m system.main
+python -m simulator.ambient_opcua_server
+python -m system.collector.ambient_collector
+python -m streamlit run dashboard/app.py
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 $env:CEMS_API_KEYS = "dev-key-change-me"
 python -m uvicorn api.main:app --port 8000
 

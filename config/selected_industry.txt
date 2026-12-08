@@ -1,1 +1,1 @@
-sintering:sintering_stack
+blast_furnace:blast_furnace_space_dedusting

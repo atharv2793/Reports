@@ -1,0 +1,26 @@
+industry: custom-input (operator-defined)
+status: operator_defined
+standard_source: Operator-entered limits. The source is stated for each process.
+processes:
+  stack_1:
+    label: stack-1
+    limits:
+      PM: 120.0
+      SO2: 178.0
+      NOx: 150.0
+    averaging: 24-hour
+    source: cpcb
+    notes: 'no'
+    verified: operator_entered
+    last_edited: xcg on 07 Dec 2026 16:26
+  stack_2:
+    label: stack-2
+    limits:
+      PM: 127.0
+      SO2: 127.0
+      NOx: 127.0
+    averaging: 24-hour
+    source: xcg
+    notes: 'no'
+    verified: operator_entered
+    last_edited: xcg on 07 Dec 2026 16:26

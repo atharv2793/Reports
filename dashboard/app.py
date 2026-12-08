@@ -588,7 +588,7 @@ POLL_LABEL = {"PM": "PM (SPM)", "SO2": "SO₂", "NOx": "NOx"}
 st.sidebar.subheader("Emission Reports")
 view = st.sidebar.radio(
     "View",
-    ["Stack emissions", "Ambient air", "Green House Gas"],
+    ["Stack emissions", "Ambient air", "Green House Gas","Manage limits"],
     key="view",
 )
 
@@ -603,7 +603,13 @@ if view == "Ambient air":
     st.title("Ambient Air Monitoring (NAAQS 2009)")
     render_ambient()
     st.stop()
+    
+if view == "Manage limits":
+    from dashboard.limits_app import render_limits_manager
 
+    st.title("Industry and process limits")
+    render_limits_manager()
+    st.stop()
 if st.session_state.get("show_report", False):
     from dashboard.report_app import render_report
 
